@@ -74,6 +74,11 @@
         .led-glow-green {
             box-shadow: 0 0 10px #10B981, 0 0 20px rgba(16, 185, 129, 0.4);
         }
+
+        /* Avatar Industrial Glow */
+        .avatar-glow {
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.15), inset 0 0 12px rgba(6, 182, 212, 0.08);
+        }
     </style>
 </head>
 <body class="bg-industrial-950 text-slate-200 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950 overflow-x-hidden">
@@ -81,44 +86,53 @@
     <!-- ==================== NAVIGATION BAR ==================== -->
     <header class="fixed top-0 left-0 right-0 z-50 bg-industrial-900/90 backdrop-blur-md border-b border-slate-800/80 transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 md:h-20">
+            <div class="flex items-center justify-between h-16 md:h-20 gap-3">
                 <!-- Brand Logo -->
-                <a href="#home" class="flex items-center space-x-3 group">
+                <a href="#home" onclick="switchPage('main', 'home', event)" class="flex items-center space-x-3 group shrink-0">
                     <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-slate-950 font-mono font-bold text-lg shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
                         VTA
                     </div>
                     <div>
-                        <span class="block font-bold text-white tracking-tight text-base sm:text-lg leading-none">VŨ TRUNG ANH</span>
-                        <span class="block font-mono text-[11px] text-cyan-400 tracking-wider mt-1">AUTOMATION & EMBEDDED</span>
+                        <span class="block font-bold text-white tracking-tight text-sm sm:text-base lg:text-lg leading-none">VŨ TRUNG ANH</span>
+                        <span class="block font-mono text-[10px] sm:text-[11px] text-cyan-400 tracking-wider mt-1">AUTOMATION & EMBEDDED</span>
                     </div>
                 </a>
 
-                <!-- Desktop Menu -->
-                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
-                    <a href="#home" class="text-slate-300 hover:text-cyan-400 transition-colors" data-i18n="nav_home">Tổng quan</a>
-                    <a href="#skills" class="text-slate-300 hover:text-cyan-400 transition-colors" data-i18n="nav_skills">Kỹ năng</a>
-                    <a href="#projects" class="text-slate-300 hover:text-cyan-400 transition-colors" data-i18n="nav_projects">Dự án</a>
-                    <a href="#experience" class="text-slate-300 hover:text-cyan-400 transition-colors" data-i18n="nav_exp">Kinh nghiệm & Học vấn</a>
-                    <a href="#hmi-demo" class="text-slate-300 hover:text-orange-400 transition-colors flex items-center gap-1.5">
+                <!-- Desktop Menu (Compact single row with Tài liệu & Đào tạo) -->
+                <nav class="hidden lg:flex items-center space-x-4 xl:space-x-6 text-sm font-medium whitespace-nowrap">
+                    <a href="#home" onclick="switchPage('main', 'home', event)" data-nav="main" class="nav-link text-slate-300 hover:text-cyan-400 transition-colors" data-i18n="nav_home">Tổng quan</a>
+                    <a href="#skills" onclick="switchPage('main', 'skills', event)" data-nav="main" class="nav-link text-slate-300 hover:text-cyan-400 transition-colors" data-i18n="nav_skills">Kỹ năng</a>
+                    <a href="#projects" onclick="switchPage('main', 'projects', event)" data-nav="main" class="nav-link text-slate-300 hover:text-cyan-400 transition-colors" data-i18n="nav_projects">Dự án</a>
+                    <a href="#experience" onclick="switchPage('main', 'experience', event)" data-nav="main" class="nav-link text-slate-300 hover:text-cyan-400 transition-colors" data-i18n="nav_exp">Kinh nghiệm & Học vấn</a>
+                    <a href="#hmi-demo" onclick="switchPage('main', 'hmi-demo', event)" data-nav="main" class="nav-link text-slate-300 hover:text-orange-400 transition-colors flex items-center gap-1.5">
                         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                         <span data-i18n="nav_demo">HMI Demo</span>
                     </a>
+                    <span class="h-4 w-px bg-slate-700/80"></span>
+                    <button type="button" onclick="switchPage('documents')" data-nav="documents" class="nav-link px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-cyan-400 hover:bg-slate-800/70 transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-folder-open text-xs text-cyan-400"></i>
+                        <span data-i18n="nav_docs">Tài liệu</span>
+                    </button>
+                    <button type="button" onclick="switchPage('training')" data-nav="training" class="nav-link px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-orange-400 hover:bg-slate-800/70 transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-chalkboard-user text-xs text-orange-400"></i>
+                        <span data-i18n="nav_training">Đào tạo</span>
+                    </button>
                 </nav>
 
                 <!-- Right Controls: Language Switch & Quick Contact -->
-                <div class="flex items-center space-x-3">
+                <div class="flex items-center space-x-2.5 shrink-0">
                     <button id="langToggle" onclick="toggleLanguage()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-mono font-semibold text-cyan-400 flex items-center gap-1.5 transition-all" title="Chuyển đổi ngôn ngữ / Switch Language">
                         <i class="fa-solid fa-globe"></i>
                         <span id="langLabel">VI / EN</span>
                     </button>
 
-                    <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-sm font-semibold shadow-lg shadow-orange-500/20 transition-all">
+                    <a href="#contact" onclick="switchPage('main', 'contact', event)" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-sm font-semibold shadow-lg shadow-orange-500/20 transition-all">
                         <i class="fa-solid fa-paper-plane text-xs"></i>
                         <span data-i18n="nav_contact">Liên hệ</span>
                     </a>
 
                     <!-- Mobile Hamburger Button -->
-                    <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg bg-slate-800 text-slate-300 hover:text-white border border-slate-700">
+                    <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg bg-slate-800 text-slate-300 hover:text-white border border-slate-700">
                         <i class="fa-solid fa-bars text-lg"></i>
                     </button>
                 </div>
@@ -126,805 +140,1076 @@
         </div>
 
         <!-- Mobile Dropdown Navigation -->
-        <div id="mobileMenu" class="hidden md:hidden bg-industrial-900 border-b border-slate-800 px-4 pt-2 pb-5 space-y-2">
-            <a href="#home" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-cyan-400 font-medium" data-i18n="nav_home">Tổng quan</a>
-            <a href="#skills" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-cyan-400 font-medium" data-i18n="nav_skills">Kỹ năng chuyên môn</a>
-            <a href="#projects" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-cyan-400 font-medium" data-i18n="nav_projects">Dự án tiêu biểu</a>
-            <a href="#experience" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-cyan-400 font-medium" data-i18n="nav_exp">Học vấn & Kinh nghiệm</a>
-            <a href="#hmi-demo" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-orange-400 hover:bg-slate-800 font-medium" data-i18n="nav_demo">Mô phỏng PLC / UART</a>
-            <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg bg-orange-500/20 text-orange-400 border border-orange-500/30 font-semibold text-center mt-2" data-i18n="nav_contact">Liên hệ trực tiếp</a>
+        <div id="mobileMenu" class="hidden lg:hidden bg-industrial-900 border-b border-slate-800 px-4 pt-2 pb-5 space-y-1.5">
+            <a href="#home" onclick="switchPage('main', 'home', event); toggleMobileMenu();" class="block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-cyan-400 font-medium" data-i18n="nav_home">Tổng quan</a>
+            <a href="#skills" onclick="switchPage('main', 'skills', event); toggleMobileMenu();" class="block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-cyan-400 font-medium" data-i18n="nav_skills">Kỹ năng</a>
+            <a href="#projects" onclick="switchPage('main', 'projects', event); toggleMobileMenu();" class="block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-cyan-400 font-medium" data-i18n="nav_projects">Dự án</a>
+            <a href="#experience" onclick="switchPage('main', 'experience', event); toggleMobileMenu();" class="block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-cyan-400 font-medium" data-i18n="nav_exp">Kinh nghiệm & Học vấn</a>
+            <a href="#hmi-demo" onclick="switchPage('main', 'hmi-demo', event); toggleMobileMenu();" class="block px-3 py-2.5 rounded-lg text-orange-400 hover:bg-slate-800 font-medium" data-i18n="nav_demo">HMI Demo</a>
+            <div class="border-t border-slate-800 my-2 pt-2 grid grid-cols-2 gap-2">
+                <button type="button" onclick="switchPage('documents'); toggleMobileMenu();" class="px-3 py-2.5 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-semibold text-sm flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <span data-i18n="nav_docs">Tài liệu</span>
+                </button>
+                <button type="button" onclick="switchPage('training'); toggleMobileMenu();" class="px-3 py-2.5 rounded-lg bg-orange-500/10 border border-orange-500/30 text-orange-400 font-semibold text-sm flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                    <span data-i18n="nav_training">Đào tạo</span>
+                </button>
+            </div>
+            <a href="#contact" onclick="switchPage('main', 'contact', event); toggleMobileMenu();" class="block px-3 py-2.5 rounded-lg bg-orange-500/20 text-orange-400 border border-orange-500/30 font-semibold text-center mt-2" data-i18n="nav_contact">Liên hệ</a>
         </div>
     </header>
 
-    <!-- ==================== 1. HERO SECTION ==================== -->
-    <section id="home" class="relative pt-28 pb-20 md:pt-36 md:pb-28 bg-grid-pattern bg-tech-grid border-b border-slate-800/80 overflow-hidden">
-        <!-- Ambient Radial Glows -->
-        <div class="absolute top-20 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute bottom-10 right-1/4 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <!-- ======================================================================== -->
+    <!-- ==================== MAIN PORTFOLIO VIEW (HOME) ======================== -->
+    <!-- ======================================================================== -->
+    <main id="mainPageView">
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                
-                <!-- Left Column: Identity & Pitch -->
-                <div class="lg:col-span-7 space-y-6">
-                    <!-- Status Badge -->
-                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-cyan-500/30 text-xs font-mono text-cyan-400 shadow-inner">
-                        <span class="relative flex h-2.5 w-2.5">
-                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-                        </span>
-                        <span data-i18n="hero_badge">LG DISPLAY VIETNAM HẢI PHÒNG • SYSTEM ONLINE</span>
+        <!-- ==================== 1. HERO SECTION ==================== -->
+        <section id="home" class="relative pt-28 pb-20 md:pt-36 md:pb-28 bg-grid-pattern bg-tech-grid border-b border-slate-800/80 overflow-hidden">
+            <!-- Ambient Radial Glows -->
+            <div class="absolute top-20 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-10 right-1/4 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Left Column: Identity, Avatar Upload & Pitch -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <!-- Status Badge -->
+                        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-cyan-500/30 text-xs font-mono text-cyan-400 shadow-inner">
+                            <span class="relative flex h-2.5 w-2.5">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                            </span>
+                            <span data-i18n="hero_badge">LG DISPLAY VIETNAM HẢI PHÒNG • SYSTEM ONLINE</span>
+                        </div>
+
+                        <!-- Main Title + Avatar Upload Box Side-by-Side -->
+                        <div class="space-y-4">
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-6">
+                                <!-- Name Block -->
+                                <div class="space-y-1.5">
+                                    <p class="text-slate-400 font-mono text-sm sm:text-base tracking-wide uppercase" data-i18n="hero_greeting">Xin chào, tôi là</p>
+                                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
+                                        Vũ Trung Anh
+                                    </h1>
+                                </div>
+
+                                <!-- Avatar / Photo Upload Box -->
+                                <div class="shrink-0">
+                                    <input type="file" id="avatarInput" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)">
+                                    <div id="avatarBox" onclick="triggerAvatarUpload()" class="relative group w-28 h-28 sm:w-32 sm:h-32 rounded-2xl bg-industrial-900/90 border-2 border-dashed border-cyan-500/40 hover:border-cyan-400 avatar-glow cursor-pointer overflow-hidden flex items-center justify-center transition-all duration-300">
+                                        
+                                        <!-- Empty Placeholder State -->
+                                        <div id="avatarPlaceholder" class="flex flex-col items-center justify-center text-center p-2 space-y-1.5">
+                                            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">
+                                                <i class="fa-solid fa-camera text-base"></i>
+                                            </div>
+                                            <span class="font-mono text-[11px] font-semibold text-slate-300 group-hover:text-cyan-300 transition-colors" data-i18n="avatar_upload">Tải ảnh lên</span>
+                                        </div>
+
+                                        <!-- Uploaded Image Preview -->
+                                        <img id="avatarPreview" src="" alt="Vũ Trung Anh" class="hidden w-full h-full object-cover">
+
+                                        <!-- Hover Overlay Controls (Visible when image is set) -->
+                                        <div id="avatarOverlay" class="hidden absolute inset-0 bg-slate-950/75 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex flex-col items-center justify-center gap-2 p-2">
+                                            <button type="button" onclick="triggerAvatarUpload(event)" class="w-full py-1 px-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-mono text-[11px] font-bold flex items-center justify-center gap-1 transition-colors">
+                                                <i class="fa-solid fa-rotate"></i>
+                                                <span data-i18n="avatar_change">Đổi ảnh</span>
+                                            </button>
+                                            <button type="button" onclick="removeAvatar(event)" class="w-full py-1 px-2 rounded-lg bg-rose-500/20 hover:bg-rose-500 text-rose-300 hover:text-white border border-rose-500/40 font-mono text-[11px] font-semibold flex items-center justify-center gap-1 transition-colors">
+                                                <i class="fa-solid fa-trash-can"></i>
+                                                <span data-i18n="avatar_remove">Xóa ảnh</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h2 class="text-lg sm:text-xl lg:text-2xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-orange-400 leading-snug" data-i18n="hero_role">
+                                Kỹ sư Tự động hóa Công nghiệp & Lập trình PLC | Sinh viên ngành Kỹ thuật Điện - Điện tử
+                            </h2>
+                        </div>
+
+                        <!-- Academic & Work Context -->
+                        <div class="p-4 rounded-xl bg-industrial-900/80 border border-slate-800 space-y-2 text-sm text-slate-300">
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-industry text-orange-400 mt-1"></i>
+                                <p data-i18n="hero_work">
+                                    <strong class="text-white">Công tác hiện tại:</strong> LG Display Vietnam Hải Phòng — Chuyên trách logic PLC Mitsubishi Q-Series, tinh chỉnh Servo, xử lý sự cố biến tần và bảo trì thiết bị dây chuyền sản xuất.
+                                </p>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-graduation-cap text-cyan-400 mt-1"></i>
+                                <p data-i18n="hero_edu">
+                                    <strong class="text-white">Đào tạo:</strong> Lớp LT ĐĐT K19 — Ngành Kỹ thuật Điện - Điện tử, Trường Đại học Sư phạm Kỹ thuật Nam Định (NUTE).
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="flex flex-wrap items-center gap-4 pt-2">
+                            <a href="#projects" class="px-6 py-3.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm sm:text-base flex items-center gap-2.5 shadow-lg shadow-cyan-500/25 transition-all hover:-translate-y-0.5">
+                                <i class="fa-solid fa-microchip"></i>
+                                <span data-i18n="btn_projects">Xem Dự án</span>
+                            </a>
+                            <button onclick="downloadCVSummary()" class="px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 hover:border-orange-500/50 font-semibold text-sm sm:text-base flex items-center gap-2.5 transition-all hover:-translate-y-0.5">
+                                <i class="fa-solid fa-file-arrow-down text-orange-400"></i>
+                                <span data-i18n="btn_cv">Tải CV / Thông số</span>
+                            </button>
+                            <a href="#contact" class="px-5 py-3.5 rounded-xl text-slate-300 hover:text-white font-medium text-sm sm:text-base flex items-center gap-2 transition-colors">
+                                <span data-i18n="btn_contact">Liên hệ ngay</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </a>
+                        </div>
                     </div>
 
-                    <!-- Main Title -->
-                    <div class="space-y-3">
-                        <p class="text-slate-400 font-mono text-sm sm:text-base tracking-wide uppercase" data-i18n="hero_greeting">Xin chào, tôi là</p>
-                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
-                            Vũ Trung Anh
-                        </h1>
-                        <h2 class="text-lg sm:text-xl lg:text-2xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-orange-400 leading-snug" data-i18n="hero_role">
-                            Kỹ sư Tự động hóa Công nghiệp & Lập trình PLC | Sinh viên ngành Kỹ thuật Điện - Điện tử
+                    <!-- Right Column: Industrial Telemetry Card -->
+                    <div class="lg:col-span-5">
+                        <div class="rounded-2xl bg-industrial-900 border border-slate-800 shadow-2xl overflow-hidden">
+                            <!-- Terminal Header -->
+                            <div class="px-4 py-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                                    <span class="ml-2 font-mono text-xs text-slate-400">PLC_CPU_Q06UDV // DIAGNOSTICS</span>
+                                </div>
+                                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">RUN</span>
+                            </div>
+
+                            <!-- Telemetry Content -->
+                            <div class="p-6 space-y-5">
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800/80">
+                                        <div class="text-xs font-mono text-slate-400 mb-1" data-i18n="stat_1_label">MÔI TRƯỜNG SẢN XUẤT</div>
+                                        <div class="text-xl sm:text-2xl font-bold text-white font-mono">LGD Hải Phòng</div>
+                                        <div class="text-xs text-cyan-400 mt-1 flex items-center gap-1">
+                                            <i class="fa-solid fa-check-circle"></i> <span data-i18n="stat_1_sub">Vận hành & Bảo trì 24/7</span>
+                                        </div>
+                                    </div>
+                                    <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800/80">
+                                        <div class="text-xs font-mono text-slate-400 mb-1" data-i18n="stat_2_label">HỆ ĐIỀU KHIỂN CHÍNH</div>
+                                        <div class="text-xl sm:text-2xl font-bold text-orange-400 font-mono">Q-Series & Servo</div>
+                                        <div class="text-xs text-slate-400 mt-1" data-i18n="stat_2_sub">CC-Link IE / Yaskawa / MR-J4</div>
+                                    </div>
+                                </div>
+
+                                <!-- Live System Metrics Bars -->
+                                <div class="space-y-3 pt-1">
+                                    <div>
+                                        <div class="flex justify-between text-xs font-mono mb-1">
+                                            <span class="text-slate-300">PLC Logic & Troubleshooting (GX Works2/3)</span>
+                                            <span class="text-cyan-400">95%</span>
+                                        </div>
+                                        <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                                            <div class="h-full bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full" style="width: 95%"></div>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <div class="flex justify-between text-xs font-mono mb-1">
+                                            <span class="text-slate-300">Servo Tuning & Inverter (Sigma-5 / MR-J4 / VFD)</span>
+                                            <span class="text-orange-400">90%</span>
+                                        </div>
+                                        <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                                            <div class="h-full bg-gradient-to-r from-orange-500 to-amber-500 rounded-full" style="width: 90%"></div>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <div class="flex justify-between text-xs font-mono mb-1">
+                                            <span class="text-slate-300">Embedded & C# / 8051 / Arduino GRBL</span>
+                                            <span class="text-emerald-400">85%</span>
+                                        </div>
+                                        <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                                            <div class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full" style="width: 85%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Footer Tags -->
+                                <div class="pt-3 border-t border-slate-800 flex flex-wrap gap-2">
+                                    <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 font-mono text-xs">QD77MS / QD75MH4</span>
+                                    <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 font-mono text-xs">Omron G9SP Safety</span>
+                                    <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 font-mono text-xs">GP-Pro EX</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. TECHNICAL SKILLS SECTION ==================== -->
+        <section id="skills" class="py-20 md:py-24 bg-industrial-950 border-b border-slate-800/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Section Header -->
+                <div class="max-w-3xl mb-14">
+                    <div class="flex items-center gap-2 text-cyan-400 font-mono text-xs uppercase tracking-widest mb-2">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span data-i18n="skills_tag">NĂNG LỰC CỐT LÕI</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight" data-i18n="skills_title">
+                        Kỹ năng Chuyên môn & Công nghệ
+                    </h2>
+                    <p class="text-slate-400 mt-3 text-base" data-i18n="skills_desc">
+                        Kết hợp kinh nghiệm xử lý sự cố thực tế trên dây chuyền công nghiệp tốc độ cao và nền tảng thiết kế mạch, lập trình vi điều khiển bài bản.
+                    </p>
+                </div>
+
+                <!-- 4 Skill Domain Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                    
+                    <!-- Card 1: Tự động hóa & PLC -->
+                    <div class="group p-6 sm:p-8 rounded-2xl bg-industrial-900 border border-slate-800 hover:border-cyan-500/50 transition-all duration-300 shadow-lg">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-microchip"></i>
+                            </div>
+                            <span class="font-mono text-xs text-slate-500">MODULE // 01</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2" data-i18n="skill_cat_1">Tự động hóa & PLC</h3>
+                        <p class="text-sm text-slate-400 mb-5" data-i18n="skill_cat_1_desc">
+                            Thiết kế chương trình điều khiển tuần tự, đọc hiểu cấu trúc khối hàm phức tạp, chẩn đoán lỗi mạng truyền thông công nghiệp tốc độ cao.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-cyan-300 font-mono text-xs">Mitsubishi Q-Series</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-200 font-mono text-xs">GX Works2 / GX Works3</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-cyan-300 font-mono text-xs">CC-Link / CC-Link IE</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-200 font-mono text-xs">QD77MS / QD75MH4</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-200 font-mono text-xs">QJ71E71-100 (Ethernet)</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Truyền động & Điều khiển -->
+                    <div class="group p-6 sm:p-8 rounded-2xl bg-industrial-900 border border-slate-800 hover:border-orange-500/50 transition-all duration-300 shadow-lg">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 rounded-xl bg-orange-500/10 border border-orange-500/30 flex items-center justify-center text-orange-400 text-xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-gears"></i>
+                            </div>
+                            <span class="font-mono text-xs text-slate-500">MODULE // 02</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2" data-i18n="skill_cat_2">Truyền động, Servo & An toàn</h3>
+                        <p class="text-sm text-slate-400 mb-5" data-i18n="skill_cat_2_desc">
+                            Cài đặt thông số, Auto-tuning đáp ứng động học Servo chính xác cao, cấu hình biến tần, giao diện HMI và mạch điều khiển an toàn máy.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-orange-300 font-mono text-xs">Yaskawa Sigma-5 (SigmaWin+)</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-orange-300 font-mono text-xs">Mitsubishi MR-J4 (MR Configurator2)</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-200 font-mono text-xs">Panasonic MINAS</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-200 font-mono text-xs">Harmonic Drive HA-800A-3</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-200 font-mono text-xs">Biến tần LS iG5A & Delta VFD-MS300</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-cyan-300 font-mono text-xs">HMI Pro-face (GP-Pro EX)</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-emerald-300 font-mono text-xs">Safety Omron G9SP</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Lập trình Nhúng & Phần mềm -->
+                    <div class="group p-6 sm:p-8 rounded-2xl bg-industrial-900 border border-slate-800 hover:border-emerald-500/50 transition-all duration-300 shadow-lg">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <span class="font-mono text-xs text-slate-500">MODULE // 03</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2" data-i18n="skill_cat_3">Lập trình Nhúng, CAD & Phần mềm</h3>
+                        <p class="text-sm text-slate-400 mb-5" data-i18n="skill_cat_3_desc">
+                            Phát triển phần mềm giám sát máy tính qua UART, lập trình vi điều khiển 8-bit, thiết kế bản vẽ điện công nghiệp và mô phỏng mạch điện tử.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-emerald-300 font-mono text-xs">C# Windows Forms</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-200 font-mono text-xs">Keil C & Assembly (8051)</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-emerald-300 font-mono text-xs">Arduino (GRBL Firmware)</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-200 font-mono text-xs">AutoCAD 2022</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-200 font-mono text-xs">Proteus 8.10</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Quản lý & Đào tạo Kỹ thuật -->
+                    <div class="group p-6 sm:p-8 rounded-2xl bg-industrial-900 border border-slate-800 hover:border-purple-500/50 transition-all duration-300 shadow-lg">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 text-xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-users-gear"></i>
+                            </div>
+                            <span class="font-mono text-xs text-slate-500">MODULE // 04</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2" data-i18n="skill_cat_4">Quản lý & Đào tạo Kỹ thuật</h3>
+                        <p class="text-sm text-slate-400 mb-5" data-i18n="skill_cat_4_desc">
+                            Xây dựng tài liệu chuẩn hóa quy trình bảo trì, tổ chức huấn luyện nâng bậc tay nghề cho kỹ thuật viên mới và tổng hợp dữ liệu vận hành.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-purple-300 font-mono text-xs">Lộ trình Đào tạo (Level 0 → Level 1)</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-200 font-mono text-xs">Theo dõi & Điều phối nhân lực</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-200 font-mono text-xs">Báo cáo & Phân tích dữ liệu lỗi</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-200 font-mono text-xs">SOP & Troubleshooting Guide</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. FEATURED PROJECTS SECTION ==================== -->
+        <section id="projects" class="py-20 md:py-24 bg-industrial-900/40 border-b border-slate-800/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Header & Filter Controls -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                    <div>
+                        <div class="flex items-center gap-2 text-orange-400 font-mono text-xs uppercase tracking-widest mb-2">
+                            <i class="fa-solid fa-diagram-project"></i>
+                            <span data-i18n="proj_tag">HỒ SƠ DỰ ÁN KỸ THUẬT</span>
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight" data-i18n="proj_title">
+                            Dự án Tiêu biểu & Thực tiễn
                         </h2>
                     </div>
 
-                    <!-- Academic & Work Context -->
-                    <div class="p-4 rounded-xl bg-industrial-900/80 border border-slate-800 space-y-2 text-sm text-slate-300">
-                        <div class="flex items-start gap-3">
-                            <i class="fa-solid fa-industry text-orange-400 mt-1"></i>
-                            <p data-i18n="hero_work">
-                                <strong class="text-white">Công tác hiện tại:</strong> LG Display Vietnam Hải Phòng — Chuyên trách logic PLC Mitsubishi Q-Series, tinh chỉnh Servo, xử lý sự cố biến tần và bảo trì thiết bị dây chuyền sản xuất.
-                            </p>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <i class="fa-solid fa-graduation-cap text-cyan-400 mt-1"></i>
-                            <p data-i18n="hero_edu">
-                                <strong class="text-white">Đào tạo:</strong> Lớp LT ĐĐT K19 — Ngành Kỹ thuật Điện - Điện tử, Trường Đại học Sư phạm Kỹ thuật Nam Định (NUTE).
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Action Buttons -->
-                    <div class="flex flex-wrap items-center gap-4 pt-2">
-                        <a href="#projects" class="px-6 py-3.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm sm:text-base flex items-center gap-2.5 shadow-lg shadow-cyan-500/25 transition-all hover:-translate-y-0.5">
-                            <i class="fa-solid fa-microchip"></i>
-                            <span data-i18n="btn_projects">Xem Dự án</span>
-                        </a>
-                        <button onclick="downloadCVSummary()" class="px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 hover:border-orange-500/50 font-semibold text-sm sm:text-base flex items-center gap-2.5 transition-all hover:-translate-y-0.5">
-                            <i class="fa-solid fa-file-arrow-down text-orange-400"></i>
-                            <span data-i18n="btn_cv">Tải CV / Thông số</span>
+                    <!-- Category Filter Buttons -->
+                    <div class="flex flex-wrap gap-2" id="projectFilters">
+                        <button onclick="filterProjects('all')" data-filter="all" class="filter-btn active px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-cyan-500 text-slate-950 transition-all" data-i18n="filter_all">
+                            Tất cả (4)
                         </button>
-                        <a href="#contact" class="px-5 py-3.5 rounded-xl text-slate-300 hover:text-white font-medium text-sm sm:text-base flex items-center gap-2 transition-colors">
-                            <span data-i18n="btn_contact">Liên hệ ngay</span>
-                            <i class="fa-solid fa-arrow-right text-xs"></i>
-                        </a>
+                        <button onclick="filterProjects('automation')" data-filter="automation" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all" data-i18n="filter_auto">
+                            Tự động hóa
+                        </button>
+                        <button onclick="filterProjects('embedded')" data-filter="embedded" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all" data-i18n="filter_emb">
+                            Nhúng & Phần mềm
+                        </button>
+                        <button onclick="filterProjects('cnc')" data-filter="cnc" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all" data-i18n="filter_cnc">
+                            Cơ khí CNC
+                        </button>
                     </div>
                 </div>
 
-                <!-- Right Column: Industrial Telemetry Card -->
-                <div class="lg:col-span-5">
-                    <div class="rounded-2xl bg-industrial-900 border border-slate-800 shadow-2xl overflow-hidden">
-                        <!-- Terminal Header -->
-                        <div class="px-4 py-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
-                            <div class="flex items-center space-x-2">
-                                <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
-                                <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
-                                <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
-                                <span class="ml-2 font-mono text-xs text-slate-400">PLC_CPU_Q06UDV // DIAGNOSTICS</span>
-                            </div>
-                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">RUN</span>
-                        </div>
-
-                        <!-- Telemetry Content -->
-                        <div class="p-6 space-y-5">
-                            <div class="grid grid-cols-2 gap-4">
-                                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800/80">
-                                    <div class="text-xs font-mono text-slate-400 mb-1" data-i18n="stat_1_label">MÔI TRƯỜNG SẢN XUẤT</div>
-                                    <div class="text-xl sm:text-2xl font-bold text-white font-mono">LGD Hải Phòng</div>
-                                    <div class="text-xs text-cyan-400 mt-1 flex items-center gap-1">
-                                        <i class="fa-solid fa-check-circle"></i> <span data-i18n="stat_1_sub">Vận hành & Bảo trì 24/7</span>
+                <!-- Projects Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="projectsGrid">
+                    
+                    <!-- Project 1: Tối ưu & Bảo trì Hệ thống Dây chuyền Sản xuất (LGD) -->
+                    <article data-category="automation" onclick="openProjectModal(0)" class="project-card cursor-pointer group rounded-2xl bg-industrial-900 border border-slate-800 hover:border-cyan-500/60 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-xl">
+                        <div>
+                            <div class="h-44 bg-gradient-to-br from-slate-900 via-cyan-950/40 to-slate-900 border-b border-slate-800 p-6 flex flex-col justify-between relative overflow-hidden">
+                                <div class="flex items-center justify-between z-10">
+                                    <span class="px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-500/30 text-cyan-300 font-mono text-xs font-semibold">
+                                        TỰ ĐỘNG HÓA CÔNG NGHIỆP
+                                    </span>
+                                    <span class="font-mono text-xs text-slate-400">LG DISPLAY HP</span>
+                                </div>
+                                <div class="flex items-center gap-4 z-10">
+                                    <div class="w-12 h-12 rounded-xl bg-slate-950/90 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-2xl">
+                                        <i class="fa-solid fa-network-wired"></i>
+                                    </div>
+                                    <div class="font-mono text-xs text-slate-300 space-y-1">
+                                        <div>CPU: Mitsubishi Q-Series</div>
+                                        <div>BUS: CC-Link IE / QD77MS</div>
                                     </div>
                                 </div>
-                                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800/80">
-                                    <div class="text-xs font-mono text-slate-400 mb-1" data-i18n="stat_2_label">HỆ ĐIỀU KHIỂN CHÍNH</div>
-                                    <div class="text-xl sm:text-2xl font-bold text-orange-400 font-mono">Q-Series & Servo</div>
-                                    <div class="text-xs text-slate-400 mt-1" data-i18n="stat_2_sub">CC-Link IE / Yaskawa / MR-J4</div>
-                                </div>
+                                <i class="fa-solid fa-industry absolute -right-4 -bottom-4 text-8xl text-cyan-500/5 group-hover:scale-110 transition-transform"></i>
                             </div>
 
-                            <!-- Live System Metrics Bars -->
-                            <div class="space-y-3 pt-1">
-                                <div>
-                                    <div class="flex justify-between text-xs font-mono mb-1">
-                                        <span class="text-slate-300">PLC Logic & Troubleshooting (GX Works2/3)</span>
-                                        <span class="text-cyan-400">95%</span>
-                                    </div>
-                                    <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
-                                        <div class="h-full bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full" style="width: 95%"></div>
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <div class="flex justify-between text-xs font-mono mb-1">
-                                        <span class="text-slate-300">Servo Tuning & Inverter (Sigma-5 / MR-J4 / VFD)</span>
-                                        <span class="text-orange-400">90%</span>
-                                    </div>
-                                    <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
-                                        <div class="h-full bg-gradient-to-r from-orange-500 to-amber-500 rounded-full" style="width: 90%"></div>
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <div class="flex justify-between text-xs font-mono mb-1">
-                                        <span class="text-slate-300">Embedded & C# / 8051 / Arduino GRBL</span>
-                                        <span class="text-emerald-400">85%</span>
-                                    </div>
-                                    <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
-                                        <div class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full" style="width: 85%"></div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Footer Tags -->
-                            <div class="pt-3 border-t border-slate-800 flex flex-wrap gap-2">
-                                <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 font-mono text-xs">QD77MS / QD75MH4</span>
-                                <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 font-mono text-xs">Omron G9SP Safety</span>
-                                <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 font-mono text-xs">GP-Pro EX</span>
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors mb-2.5">
+                                    Giải pháp Tối ưu & Bảo trì Hệ thống Dây chuyền Sản xuất
+                                </h3>
+                                <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                                    Lập trình bổ sung khối hàm logic, phân tích chẩn đoán lỗi truyền thông CC-Link và tinh chỉnh đáp ứng động học Servo (Yaskawa Sigma-5 / Mitsubishi MR-J4) tại nhà máy LG Display Vietnam Hải Phòng.
+                                </p>
                             </div>
                         </div>
-                    </div>
+
+                        <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-slate-800/60">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">GX Works2/3</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">CC-Link</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Servo Tuning</span>
+                            </div>
+                            <span class="text-cyan-400 text-xs font-semibold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                                Chi tiết <i class="fa-solid fa-arrow-right"></i>
+                            </span>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: Giao diện Điều khiển 8 LED qua UART -->
+                    <article data-category="embedded" onclick="openProjectModal(1)" class="project-card cursor-pointer group rounded-2xl bg-industrial-900 border border-slate-800 hover:border-emerald-500/60 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-xl">
+                        <div>
+                            <div class="h-44 bg-gradient-to-br from-slate-900 via-emerald-950/40 to-slate-900 border-b border-slate-800 p-6 flex flex-col justify-between relative overflow-hidden">
+                                <div class="flex items-center justify-between z-10">
+                                    <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 font-mono text-xs font-semibold">
+                                        NHÚNG & PHẦN MỀM PC
+                                    </span>
+                                    <span class="font-mono text-xs text-slate-400">UART 9600 BAUD</span>
+                                </div>
+                                <div class="flex items-center gap-4 z-10">
+                                    <div class="w-12 h-12 rounded-xl bg-slate-950/90 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-2xl">
+                                        <i class="fa-solid fa-desktop"></i>
+                                    </div>
+                                    <div class="font-mono text-xs text-slate-300 space-y-1">
+                                        <div>HOST: C# Windows Forms</div>
+                                        <div>MCU: Arduino / 8051 (Keil C)</div>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-terminal absolute -right-4 -bottom-4 text-8xl text-emerald-500/5 group-hover:scale-110 transition-transform"></i>
+                            </div>
+
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold text-white group-hover:text-emerald-400 transition-colors mb-2.5">
+                                    Giao diện Điều khiển 8 LED qua UART (C# WinForms & Arduino / 8051)
+                                </h3>
+                                <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                                    Xây dựng ứng dụng máy tính giao tiếp nối tiếp cổng COM (9600 baud) gửi khung dữ liệu điều khiển đa chế độ: sáng đuổi từ tâm ra biên, nhấp nháy đồng bộ và điều chế PWM tăng giảm độ sáng.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-slate-800/60">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">C# WinForms</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">UART COM</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">8051 / Arduino</span>
+                            </div>
+                            <span class="text-emerald-400 text-xs font-semibold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                                Chi tiết <i class="fa-solid fa-arrow-right"></i>
+                            </span>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: Hệ thống Cảnh báo Cháy & Khói Dân dụng -->
+                    <article data-category="embedded" onclick="openProjectModal(2)" class="project-card cursor-pointer group rounded-2xl bg-industrial-900 border border-slate-800 hover:border-orange-500/60 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-xl">
+                        <div>
+                            <div class="h-44 bg-gradient-to-br from-slate-900 via-orange-950/40 to-slate-900 border-b border-slate-800 p-6 flex flex-col justify-between relative overflow-hidden">
+                                <div class="flex items-center justify-between z-10">
+                                    <span class="px-3 py-1 rounded-full bg-orange-500/20 border border-orange-500/30 text-orange-300 font-mono text-xs font-semibold">
+                                        ĐIỆN TỬ TƯƠNG TỰ & CẢM BIẾN
+                                    </span>
+                                    <span class="font-mono text-xs text-slate-400">ĐỒ ÁN NUTE</span>
+                                </div>
+                                <div class="flex items-center gap-4 z-10">
+                                    <div class="w-12 h-12 rounded-xl bg-slate-950/90 border border-orange-500/30 flex items-center justify-center text-orange-400 text-2xl">
+                                        <i class="fa-solid fa-fire-flame-curved"></i>
+                                    </div>
+                                    <div class="font-mono text-xs text-slate-300 space-y-1">
+                                        <div>IC: Op-Amp LM358 Comparator</div>
+                                        <div>SIM: Proteus 8.10 PCB</div>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-bell absolute -right-4 -bottom-4 text-8xl text-orange-500/5 group-hover:scale-110 transition-transform"></i>
+                            </div>
+
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold text-white group-hover:text-orange-400 transition-colors mb-2.5">
+                                    Hệ thống Cảnh báo Cháy & Khói Dân dụng (Đồ án Chuyên ngành & Cơ sở)
+                                </h3>
+                                <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                                    Thiết kế mạch phần cứng kết hợp cảm biến lửa hồng ngoại (IR Flame Sensor), cảm biến nhiệt điện trở NTC 10K và mạch so sánh điện áp dùng IC LM358, mô phỏng và xuất mạch in trên Proteus 8.10.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-slate-800/60">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">IC LM358</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">NTC 10K</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Proteus 8.10</span>
+                            </div>
+                            <span class="text-orange-400 text-xs font-semibold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                                Chi tiết <i class="fa-solid fa-arrow-right"></i>
+                            </span>
+                        </div>
+                    </article>
+
+                    <!-- Project 4: Chế tạo & Hiệu chỉnh Trục Z Máy Laser CNC -->
+                    <article data-category="cnc" onclick="openProjectModal(3)" class="project-card cursor-pointer group rounded-2xl bg-industrial-900 border border-slate-800 hover:border-purple-500/60 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-xl">
+                        <div>
+                            <div class="h-44 bg-gradient-to-br from-slate-900 via-purple-950/40 to-slate-900 border-b border-slate-800 p-6 flex flex-col justify-between relative overflow-hidden">
+                                <div class="flex items-center justify-between z-10">
+                                    <span class="px-3 py-1 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-300 font-mono text-xs font-semibold">
+                                        CƠ ĐIỆN TỬ & CNC
+                                    </span>
+                                    <span class="font-mono text-xs text-slate-400">350 x 350 MM</span>
+                                </div>
+                                <div class="flex items-center gap-4 z-10">
+                                    <div class="w-12 h-12 rounded-xl bg-slate-950/90 border border-purple-500/30 flex items-center justify-center text-purple-400 text-2xl">
+                                        <i class="fa-solid fa-compass-drafting"></i>
+                                    </div>
+                                    <div class="font-mono text-xs text-slate-300 space-y-1">
+                                        <div>PITCH: Vít me bước 2mm</div>
+                                        <div>CTRL: LightBurn + GRBL</div>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-crosshairs absolute -right-4 -bottom-4 text-8xl text-purple-500/5 group-hover:scale-110 transition-transform"></i>
+                            </div>
+
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold text-white group-hover:text-purple-400 transition-colors mb-2.5">
+                                    Chế tạo & Hiệu chỉnh Trục Z Máy Laser CNC (350x350mm)
+                                </h3>
+                                <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                                    Gia công lắp ráp cụm nâng hạ tiêu cự trục Z sử dụng vít me bước 2mm chống rơ, tính toán tỷ số bước/mm ($102) và tối ưu hóa gia tốc chuyển động trên LightBurn và firmware Arduino GRBL.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-slate-800/60">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Arduino GRBL</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">LightBurn</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Lead Screw 2mm</span>
+                            </div>
+                            <span class="text-purple-400 text-xs font-semibold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                                Chi tiết <i class="fa-solid fa-arrow-right"></i>
+                            </span>
+                        </div>
+                    </article>
+
                 </div>
-
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- ==================== 2. TECHNICAL SKILLS SECTION ==================== -->
-    <section id="skills" class="py-20 md:py-24 bg-industrial-950 border-b border-slate-800/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Section Header -->
-            <div class="max-w-3xl mb-14">
-                <div class="flex items-center gap-2 text-cyan-400 font-mono text-xs uppercase tracking-widest mb-2">
-                    <i class="fa-solid fa-layer-group"></i>
-                    <span data-i18n="skills_tag">NĂNG LỰC CỐT LÕI</span>
-                </div>
-                <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight" data-i18n="skills_title">
-                    Kỹ năng Chuyên môn & Công nghệ
-                </h2>
-                <p class="text-slate-400 mt-3 text-base" data-i18n="skills_desc">
-                    Kết hợp kinh nghiệm xử lý sự cố thực tế trên dây chuyền công nghiệp tốc độ cao và nền tảng thiết kế mạch, lập trình vi điều khiển bài bản.
-                </p>
-            </div>
-
-            <!-- 4 Skill Domain Cards -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-                
-                <!-- Card 1: Tự động hóa & PLC -->
-                <div class="group p-6 sm:p-8 rounded-2xl bg-industrial-900 border border-slate-800 hover:border-cyan-500/50 transition-all duration-300 shadow-lg">
-                    <div class="flex items-center justify-between mb-6">
-                        <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-xl group-hover:scale-110 transition-transform">
-                            <i class="fa-solid fa-microchip"></i>
-                        </div>
-                        <span class="font-mono text-xs text-slate-500">MODULE // 01</span>
+        <!-- ==================== 4. EXPERIENCE & EDUCATION TIMELINE ==================== -->
+        <section id="experience" class="py-20 md:py-24 bg-industrial-950 border-b border-slate-800/80">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <div class="inline-flex items-center gap-2 text-cyan-400 font-mono text-xs uppercase tracking-widest mb-2">
+                        <i class="fa-solid fa-timeline"></i>
+                        <span data-i18n="exp_tag">QUÁ TRÌNH CÔNG TÁC & ĐÀO TẠO</span>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-2" data-i18n="skill_cat_1">Tự động hóa & PLC</h3>
-                    <p class="text-sm text-slate-400 mb-5" data-i18n="skill_cat_1_desc">
-                        Thiết kế chương trình điều khiển tuần tự, đọc hiểu cấu trúc khối hàm phức tạp, chẩn đoán lỗi mạng truyền thông công nghiệp tốc độ cao.
-                    </p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-cyan-300 font-mono text-xs">Mitsubishi Q-Series</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-200 font-mono text-xs">GX Works2 / GX Works3</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-cyan-300 font-mono text-xs">CC-Link / CC-Link IE</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-200 font-mono text-xs">QD77MS / QD75MH4</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-200 font-mono text-xs">QJ71E71-100 (Ethernet)</span>
-                    </div>
-                </div>
-
-                <!-- Card 2: Truyền động & Điều khiển -->
-                <div class="group p-6 sm:p-8 rounded-2xl bg-industrial-900 border border-slate-800 hover:border-orange-500/50 transition-all duration-300 shadow-lg">
-                    <div class="flex items-center justify-between mb-6">
-                        <div class="w-12 h-12 rounded-xl bg-orange-500/10 border border-orange-500/30 flex items-center justify-center text-orange-400 text-xl group-hover:scale-110 transition-transform">
-                            <i class="fa-solid fa-gears"></i>
-                        </div>
-                        <span class="font-mono text-xs text-slate-500">MODULE // 02</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-2" data-i18n="skill_cat_2">Truyền động, Servo & An toàn</h3>
-                    <p class="text-sm text-slate-400 mb-5" data-i18n="skill_cat_2_desc">
-                        Cài đặt thông số, Auto-tuning đáp ứng động học Servo chính xác cao, cấu hình biến tần, giao diện HMI và mạch điều khiển an toàn máy.
-                    </p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-orange-300 font-mono text-xs">Yaskawa Sigma-5 (SigmaWin+)</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-orange-300 font-mono text-xs">Mitsubishi MR-J4 (MR Configurator2)</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-200 font-mono text-xs">Panasonic MINAS</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-200 font-mono text-xs">Harmonic Drive HA-800A-3</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-200 font-mono text-xs">Biến tần LS iG5A & Delta VFD-MS300</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-cyan-300 font-mono text-xs">HMI Pro-face (GP-Pro EX)</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-emerald-300 font-mono text-xs">Safety Omron G9SP</span>
-                    </div>
-                </div>
-
-                <!-- Card 3: Lập trình Nhúng & Phần mềm -->
-                <div class="group p-6 sm:p-8 rounded-2xl bg-industrial-900 border border-slate-800 hover:border-emerald-500/50 transition-all duration-300 shadow-lg">
-                    <div class="flex items-center justify-between mb-6">
-                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl group-hover:scale-110 transition-transform">
-                            <i class="fa-solid fa-code"></i>
-                        </div>
-                        <span class="font-mono text-xs text-slate-500">MODULE // 03</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-2" data-i18n="skill_cat_3">Lập trình Nhúng, CAD & Phần mềm</h3>
-                    <p class="text-sm text-slate-400 mb-5" data-i18n="skill_cat_3_desc">
-                        Phát triển phần mềm giám sát máy tính qua UART, lập trình vi điều khiển 8-bit, thiết kế bản vẽ điện công nghiệp và mô phỏng mạch điện tử.
-                    </p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-emerald-300 font-mono text-xs">C# Windows Forms</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-200 font-mono text-xs">Keil C & Assembly (8051)</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-emerald-300 font-mono text-xs">Arduino (GRBL Firmware)</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-200 font-mono text-xs">AutoCAD 2022</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-200 font-mono text-xs">Proteus 8.10</span>
-                    </div>
-                </div>
-
-                <!-- Card 4: Quản lý & Đào tạo Kỹ thuật -->
-                <div class="group p-6 sm:p-8 rounded-2xl bg-industrial-900 border border-slate-800 hover:border-purple-500/50 transition-all duration-300 shadow-lg">
-                    <div class="flex items-center justify-between mb-6">
-                        <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 text-xl group-hover:scale-110 transition-transform">
-                            <i class="fa-solid fa-users-gear"></i>
-                        </div>
-                        <span class="font-mono text-xs text-slate-500">MODULE // 04</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-2" data-i18n="skill_cat_4">Quản lý & Đào tạo Kỹ thuật</h3>
-                    <p class="text-sm text-slate-400 mb-5" data-i18n="skill_cat_4_desc">
-                        Xây dựng tài liệu chuẩn hóa quy trình bảo trì, tổ chức huấn luyện nâng bậc tay nghề cho kỹ thuật viên mới và tổng hợp dữ liệu vận hành.
-                    </p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-purple-300 font-mono text-xs">Lộ trình Đào tạo (Level 0 → Level 1)</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-200 font-mono text-xs">Theo dõi & Điều phối nhân lực</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-200 font-mono text-xs">Báo cáo & Phân tích dữ liệu lỗi</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-200 font-mono text-xs">SOP & Troubleshooting Guide</span>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 3. FEATURED PROJECTS SECTION ==================== -->
-    <section id="projects" class="py-20 md:py-24 bg-industrial-900/40 border-b border-slate-800/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Header & Filter Controls -->
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-                <div>
-                    <div class="flex items-center gap-2 text-orange-400 font-mono text-xs uppercase tracking-widest mb-2">
-                        <i class="fa-solid fa-diagram-project"></i>
-                        <span data-i18n="proj_tag">HỒ SƠ DỰ ÁN KỸ THUẬT</span>
-                    </div>
-                    <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight" data-i18n="proj_title">
-                        Dự án Tiêu biểu & Thực tiễn
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight" data-i18n="exp_title">
+                        Kinh nghiệm Thực tiễn & Học vấn
                     </h2>
                 </div>
 
-                <!-- Category Filter Buttons -->
-                <div class="flex flex-wrap gap-2" id="projectFilters">
-                    <button onclick="filterProjects('all')" data-filter="all" class="filter-btn active px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-cyan-500 text-slate-950 transition-all" data-i18n="filter_all">
-                        Tất cả (4)
-                    </button>
-                    <button onclick="filterProjects('automation')" data-filter="automation" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all" data-i18n="filter_auto">
-                        Tự động hóa
-                    </button>
-                    <button onclick="filterProjects('embedded')" data-filter="embedded" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all" data-i18n="filter_emb">
-                        Nhúng & Phần mềm
-                    </button>
-                    <button onclick="filterProjects('cnc')" data-filter="cnc" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all" data-i18n="filter_cnc">
-                        Cơ khí CNC
-                    </button>
-                </div>
-            </div>
-
-            <!-- Projects Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="projectsGrid">
-                
-                <!-- Project 1: Tối ưu & Bảo trì Hệ thống Dây chuyền Sản xuất (LGD) -->
-                <article data-category="automation" onclick="openProjectModal(0)" class="project-card cursor-pointer group rounded-2xl bg-industrial-900 border border-slate-800 hover:border-cyan-500/60 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-xl">
-                    <div>
-                        <!-- Top Visual Banner -->
-                        <div class="h-44 bg-gradient-to-br from-slate-900 via-cyan-950/40 to-slate-900 border-b border-slate-800 p-6 flex flex-col justify-between relative overflow-hidden">
-                            <div class="flex items-center justify-between z-10">
-                                <span class="px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-500/30 text-cyan-300 font-mono text-xs font-semibold">
-                                    TỰ ĐỘNG HÓA CÔNG NGHIỆP
-                                </span>
-                                <span class="font-mono text-xs text-slate-400">LG DISPLAY HP</span>
-                            </div>
-                            <div class="flex items-center gap-4 z-10">
-                                <div class="w-12 h-12 rounded-xl bg-slate-950/90 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-2xl">
-                                    <i class="fa-solid fa-network-wired"></i>
-                                </div>
-                                <div class="font-mono text-xs text-slate-300 space-y-1">
-                                    <div>CPU: Mitsubishi Q-Series</div>
-                                    <div>BUS: CC-Link IE / QD77MS</div>
-                                </div>
-                            </div>
-                            <i class="fa-solid fa-industry absolute -right-4 -bottom-4 text-8xl text-cyan-500/5 group-hover:scale-110 transition-transform"></i>
-                        </div>
-
-                        <!-- Card Content -->
-                        <div class="p-6">
-                            <h3 class="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors mb-2.5">
-                                Giải pháp Tối ưu & Bảo trì Hệ thống Dây chuyền Sản xuất
-                            </h3>
-                            <p class="text-sm text-slate-400 leading-relaxed mb-4">
-                                Lập trình bổ sung khối hàm logic, phân tích chẩn đoán lỗi truyền thông CC-Link và tinh chỉnh đáp ứng động học Servo (Yaskawa Sigma-5 / Mitsubishi MR-J4) tại nhà máy LG Display Vietnam Hải Phòng.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-slate-800/60">
-                        <div class="flex flex-wrap gap-1.5">
-                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">GX Works2/3</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">CC-Link</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Servo Tuning</span>
-                        </div>
-                        <span class="text-cyan-400 text-xs font-semibold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                            Chi tiết <i class="fa-solid fa-arrow-right"></i>
-                        </span>
-                    </div>
-                </article>
-
-                <!-- Project 2: Giao diện Điều khiển 8 LED qua UART -->
-                <article data-category="embedded" onclick="openProjectModal(1)" class="project-card cursor-pointer group rounded-2xl bg-industrial-900 border border-slate-800 hover:border-emerald-500/60 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-xl">
-                    <div>
-                        <div class="h-44 bg-gradient-to-br from-slate-900 via-emerald-950/40 to-slate-900 border-b border-slate-800 p-6 flex flex-col justify-between relative overflow-hidden">
-                            <div class="flex items-center justify-between z-10">
-                                <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 font-mono text-xs font-semibold">
-                                    NHÚNG & PHẦN MỀM PC
-                                </span>
-                                <span class="font-mono text-xs text-slate-400">UART 9600 BAUD</span>
-                            </div>
-                            <div class="flex items-center gap-4 z-10">
-                                <div class="w-12 h-12 rounded-xl bg-slate-950/90 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-2xl">
-                                    <i class="fa-solid fa-desktop"></i>
-                                </div>
-                                <div class="font-mono text-xs text-slate-300 space-y-1">
-                                    <div>HOST: C# Windows Forms</div>
-                                    <div>MCU: Arduino / 8051 (Keil C)</div>
-                                </div>
-                            </div>
-                            <i class="fa-solid fa-terminal absolute -right-4 -bottom-4 text-8xl text-emerald-500/5 group-hover:scale-110 transition-transform"></i>
-                        </div>
-
-                        <div class="p-6">
-                            <h3 class="text-xl font-bold text-white group-hover:text-emerald-400 transition-colors mb-2.5">
-                                Giao diện Điều khiển 8 LED qua UART (C# WinForms & Arduino / 8051)
-                            </h3>
-                            <p class="text-sm text-slate-400 leading-relaxed mb-4">
-                                Xây dựng ứng dụng máy tính giao tiếp nối tiếp cổng COM (9600 baud) gửi khung dữ liệu điều khiển đa chế độ: sáng đuổi từ tâm ra biên, nhấp nháy đồng bộ và điều chế PWM tăng giảm độ sáng.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-slate-800/60">
-                        <div class="flex flex-wrap gap-1.5">
-                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">C# WinForms</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">UART COM</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">8051 / Arduino</span>
-                        </div>
-                        <span class="text-emerald-400 text-xs font-semibold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                            Chi tiết <i class="fa-solid fa-arrow-right"></i>
-                        </span>
-                    </div>
-                </article>
-
-                <!-- Project 3: Hệ thống Cảnh báo Cháy & Khói Dân dụng -->
-                <article data-category="embedded" onclick="openProjectModal(2)" class="project-card cursor-pointer group rounded-2xl bg-industrial-900 border border-slate-800 hover:border-orange-500/60 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-xl">
-                    <div>
-                        <div class="h-44 bg-gradient-to-br from-slate-900 via-orange-950/40 to-slate-900 border-b border-slate-800 p-6 flex flex-col justify-between relative overflow-hidden">
-                            <div class="flex items-center justify-between z-10">
-                                <span class="px-3 py-1 rounded-full bg-orange-500/20 border border-orange-500/30 text-orange-300 font-mono text-xs font-semibold">
-                                    ĐIỆN TỬ TƯƠNG TỰ & CẢM BIẾN
-                                </span>
-                                <span class="font-mono text-xs text-slate-400">ĐỒ ÁN NUTE</span>
-                            </div>
-                            <div class="flex items-center gap-4 z-10">
-                                <div class="w-12 h-12 rounded-xl bg-slate-950/90 border border-orange-500/30 flex items-center justify-center text-orange-400 text-2xl">
-                                    <i class="fa-solid fa-fire-flame-curved"></i>
-                                </div>
-                                <div class="font-mono text-xs text-slate-300 space-y-1">
-                                    <div>IC: Op-Amp LM358 Comparator</div>
-                                    <div>SIM: Proteus 8.10 PCB</div>
-                                </div>
-                            </div>
-                            <i class="fa-solid fa-bell absolute -right-4 -bottom-4 text-8xl text-orange-500/5 group-hover:scale-110 transition-transform"></i>
-                        </div>
-
-                        <div class="p-6">
-                            <h3 class="text-xl font-bold text-white group-hover:text-orange-400 transition-colors mb-2.5">
-                                Hệ thống Cảnh báo Cháy & Khói Dân dụng (Đồ án Chuyên ngành & Cơ sở)
-                            </h3>
-                            <p class="text-sm text-slate-400 leading-relaxed mb-4">
-                                Thiết kế mạch phần cứng kết hợp cảm biến lửa hồng ngoại (IR Flame Sensor), cảm biến nhiệt điện trở NTC 10K và mạch so sánh điện áp dùng IC LM358, mô phỏng và xuất mạch in trên Proteus 8.10.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-slate-800/60">
-                        <div class="flex flex-wrap gap-1.5">
-                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">IC LM358</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">NTC 10K</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Proteus 8.10</span>
-                        </div>
-                        <span class="text-orange-400 text-xs font-semibold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                            Chi tiết <i class="fa-solid fa-arrow-right"></i>
-                        </span>
-                    </div>
-                </article>
-
-                <!-- Project 4: Chế tạo & Hiệu chỉnh Trục Z Máy Laser CNC -->
-                <article data-category="cnc" onclick="openProjectModal(3)" class="project-card cursor-pointer group rounded-2xl bg-industrial-900 border border-slate-800 hover:border-purple-500/60 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-xl">
-                    <div>
-                        <div class="h-44 bg-gradient-to-br from-slate-900 via-purple-950/40 to-slate-900 border-b border-slate-800 p-6 flex flex-col justify-between relative overflow-hidden">
-                            <div class="flex items-center justify-between z-10">
-                                <span class="px-3 py-1 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-300 font-mono text-xs font-semibold">
-                                    CƠ ĐIỆN TỬ & CNC
-                                </span>
-                                <span class="font-mono text-xs text-slate-400">350 x 350 MM</span>
-                            </div>
-                            <div class="flex items-center gap-4 z-10">
-                                <div class="w-12 h-12 rounded-xl bg-slate-950/90 border border-purple-500/30 flex items-center justify-center text-purple-400 text-2xl">
-                                    <i class="fa-solid fa-compass-drafting"></i>
-                                </div>
-                                <div class="font-mono text-xs text-slate-300 space-y-1">
-                                    <div>PITCH: Vít me bước 2mm</div>
-                                    <div>CTRL: LightBurn + GRBL</div>
-                                </div>
-                            </div>
-                            <i class="fa-solid fa-crosshairs absolute -right-4 -bottom-4 text-8xl text-purple-500/5 group-hover:scale-110 transition-transform"></i>
-                        </div>
-
-                        <div class="p-6">
-                            <h3 class="text-xl font-bold text-white group-hover:text-purple-400 transition-colors mb-2.5">
-                                Chế tạo & Hiệu chỉnh Trục Z Máy Laser CNC (350x350mm)
-                            </h3>
-                            <p class="text-sm text-slate-400 leading-relaxed mb-4">
-                                Gia công lắp ráp cụm nâng hạ tiêu cự trục Z sử dụng vít me bước 2mm chống rơ, tính toán tỷ số bước/mm ($102) và tối ưu hóa gia tốc chuyển động trên LightBurn và firmware Arduino GRBL.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-slate-800/60">
-                        <div class="flex flex-wrap gap-1.5">
-                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Arduino GRBL</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">LightBurn</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Lead Screw 2mm</span>
-                        </div>
-                        <span class="text-purple-400 text-xs font-semibold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                            Chi tiết <i class="fa-solid fa-arrow-right"></i>
-                        </span>
-                    </div>
-                </article>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 4. EXPERIENCE & EDUCATION TIMELINE ==================== -->
-    <section id="experience" class="py-20 md:py-24 bg-industrial-950 border-b border-slate-800/80">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-16">
-                <div class="inline-flex items-center gap-2 text-cyan-400 font-mono text-xs uppercase tracking-widest mb-2">
-                    <i class="fa-solid fa-timeline"></i>
-                    <span data-i18n="exp_tag">QUÁ TRÌNH CÔNG TÁC & ĐÀO TẠO</span>
-                </div>
-                <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight" data-i18n="exp_title">
-                    Kinh nghiệm Thực tiễn & Học vấn
-                </h2>
-            </div>
-
-            <!-- Vertical Industrial Timeline -->
-            <div class="relative border-l-2 border-slate-800 ml-4 md:ml-8 space-y-12">
-                
-                <!-- Item 1: LG Display Vietnam Hải Phòng -->
-                <div class="relative pl-8 sm:pl-10">
-                    <span class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-orange-500 border-4 border-industrial-950 shadow-lg shadow-orange-500/50"></span>
+                <!-- Vertical Industrial Timeline -->
+                <div class="relative border-l-2 border-slate-800 ml-4 md:ml-8 space-y-12">
                     
-                    <div class="p-6 sm:p-8 rounded-2xl bg-industrial-900 border border-slate-800 hover:border-orange-500/40 transition-all">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                            <span class="px-3 py-1 rounded-md bg-orange-500/10 border border-orange-500/30 text-orange-400 font-mono text-xs font-semibold">
-                                HIỆN TẠI • KỸ THUẬT TỰ ĐỘNG HÓA & BẢO TRÌ
-                            </span>
-                            <span class="font-mono text-xs text-slate-400 flex items-center gap-1.5">
-                                <i class="fa-solid fa-location-dot text-orange-400"></i> KCN Tràng Duệ, Hải Phòng
-                            </span>
-                        </div>
-                        <h3 class="text-xl sm:text-2xl font-bold text-white">LG Display Vietnam Hải Phòng</h3>
-                        <p class="text-cyan-400 font-medium text-sm mt-1 mb-4">Chuyên trách Logic PLC, Servo Tuning, Biến tần & Bảo trì Thiết bị</p>
+                    <!-- Item 1: LG Display Vietnam Hải Phòng -->
+                    <div class="relative pl-8 sm:pl-10">
+                        <span class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-orange-500 border-4 border-industrial-950 shadow-lg shadow-orange-500/50"></span>
                         
-                        <ul class="space-y-2.5 text-sm text-slate-300">
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-angle-right text-orange-400 mt-1"></i>
-                                <span>Phân tích, giám sát và chỉnh sửa logic điều khiển trên hệ thống <strong>PLC Mitsubishi Q-Series</strong> (GX Works2/3), module định vị <strong>QD77MS / QD75MH4</strong> và truyền thông <strong>CC-Link / CC-Link IE</strong>.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-angle-right text-orange-400 mt-1"></i>
-                                <span>Thực hiện cân chỉnh thông số, tối ưu độ cứng vững và xử lý cảnh báo trên các hệ truyền động <strong>Yaskawa Sigma-5</strong>, <strong>Mitsubishi MR-J4</strong>, <strong>Panasonic MINAS</strong>, hộp số <strong>Harmonic Drive HA-800A-3</strong> và biến tần <strong>LS iG5A / Delta VFD-MS300</strong>.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-angle-right text-orange-400 mt-1"></i>
-                                <span>Kiểm tra hệ thống an toàn <strong>Omron G9SP</strong>, màn hình vận hành <strong>HMI Pro-face (GP-Pro EX)</strong>; lập kế hoạch đào tạo kỹ thuật (lộ trình Level 0 → Level 1), theo dõi nhân lực và báo cáo dữ liệu vận hành.</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Item 2: Đại học Sư phạm Kỹ thuật Nam Định -->
-                <div class="relative pl-8 sm:pl-10">
-                    <span class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-cyan-500 border-4 border-industrial-950 shadow-lg shadow-cyan-500/50"></span>
-                    
-                    <div class="p-6 sm:p-8 rounded-2xl bg-industrial-900 border border-slate-800 hover:border-cyan-500/40 transition-all">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                            <span class="px-3 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-mono text-xs font-semibold">
-                                ĐÀO TẠO ĐẠI HỌC • LỚP LT ĐĐT K19
-                            </span>
-                            <span class="font-mono text-xs text-slate-400 flex items-center gap-1.5">
-                                <i class="fa-solid fa-university text-cyan-400"></i> Nam Định
-                            </span>
+                        <div class="p-6 sm:p-8 rounded-2xl bg-industrial-900 border border-slate-800 hover:border-orange-500/40 transition-all">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-md bg-orange-500/10 border border-orange-500/30 text-orange-400 font-mono text-xs font-semibold">
+                                    HIỆN TẠI • KỸ THUẬT TỰ ĐỘNG HÓA & BẢO TRÌ
+                                </span>
+                                <span class="font-mono text-xs text-slate-400 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-location-dot text-orange-400"></i> KCN Tràng Duệ, Hải Phòng
+                                </span>
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-bold text-white">LG Display Vietnam Hải Phòng</h3>
+                            <p class="text-cyan-400 font-medium text-sm mt-1 mb-4">Chuyên trách Logic PLC, Servo Tuning, Biến tần & Bảo trì Thiết bị</p>
+                            
+                            <ul class="space-y-2.5 text-sm text-slate-300">
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-angle-right text-orange-400 mt-1"></i>
+                                    <span>Phân tích, giám sát và chỉnh sửa logic điều khiển trên hệ thống <strong>PLC Mitsubishi Q-Series</strong> (GX Works2/3), module định vị <strong>QD77MS / QD75MH4</strong> và truyền thông <strong>CC-Link / CC-Link IE</strong>.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-angle-right text-orange-400 mt-1"></i>
+                                    <span>Thực hiện cân chỉnh thông số, tối ưu độ cứng vững và xử lý cảnh báo trên các hệ truyền động <strong>Yaskawa Sigma-5</strong>, <strong>Mitsubishi MR-J4</strong>, <strong>Panasonic MINAS</strong>, hộp số <strong>Harmonic Drive HA-800A-3</strong> và biến tần <strong>LS iG5A / Delta VFD-MS300</strong>.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-angle-right text-orange-400 mt-1"></i>
+                                    <span>Kiểm tra hệ thống an toàn <strong>Omron G9SP</strong>, màn hình vận hành <strong>HMI Pro-face (GP-Pro EX)</strong>; lập kế hoạch đào tạo kỹ thuật (lộ trình Level 0 → Level 1), theo dõi nhân lực và báo cáo dữ liệu vận hành.</span>
+                                </li>
+                            </ul>
                         </div>
-                        <h3 class="text-xl sm:text-2xl font-bold text-white">Trường Đại học Sư phạm Kỹ thuật Nam Định (NUTE)</h3>
-                        <p class="text-orange-400 font-medium text-sm mt-1 mb-4">Chuyên ngành: Kỹ thuật Điện - Điện tử (Lớp LT ĐĐT K19)</p>
+                    </div>
+
+                    <!-- Item 2: Đại học Sư phạm Kỹ thuật Nam Định -->
+                    <div class="relative pl-8 sm:pl-10">
+                        <span class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-cyan-500 border-4 border-industrial-950 shadow-lg shadow-cyan-500/50"></span>
                         
-                        <ul class="space-y-2.5 text-sm text-slate-300">
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-angle-right text-cyan-400 mt-1"></i>
-                                <span>Nắm vững lý thuyết và thực hành hệ thống cung cấp điện, truyền động điện, trang bị điện công nghiệp và thiết kế bản vẽ kỹ thuật trên <strong>AutoCAD 2022</strong>.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-angle-right text-cyan-400 mt-1"></i>
-                                <span>Hoàn thành xuất sắc các đồ án cơ sở và đồ án chuyên ngành: Thiết kế mạch điện tử tương tự/số trên <strong>Proteus 8.10</strong>, lập trình họ vi điều khiển <strong>8051 (Keil C / Assembly)</strong> và giao tiếp máy tính <strong>C# WinForms</strong>.</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 5. INTERACTIVE HMI & UART SIMULATOR ==================== -->
-    <section id="hmi-demo" class="py-20 md:py-24 bg-industrial-900/60 border-b border-slate-800/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl mb-12">
-                <div class="flex items-center gap-2 text-emerald-400 font-mono text-xs uppercase tracking-widest mb-2">
-                    <i class="fa-solid fa-sliders"></i>
-                    <span data-i18n="demo_tag">INTERACTIVE CONTROL PANEL</span>
-                </div>
-                <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight" data-i18n="demo_title">
-                    Mô phỏng Trạm Điều khiển I/O & Truyền thông UART
-                </h2>
-                <p class="text-slate-400 mt-3 text-base" data-i18n="demo_desc">
-                    Trải nghiệm trực tiếp mô-đun mô phỏng giao thức điều khiển 8 LED qua cổng COM (9600 baud) kết hợp giám sát trạng thái ngõ vào/ra PLC Q-Series.
-                </p>
-            </div>
-
-            <!-- Interactive Dashboard Box -->
-            <div class="rounded-2xl bg-industrial-950 border border-slate-800 shadow-2xl overflow-hidden">
-                <!-- Top HMI Status Bar -->
-                <div class="px-6 py-4 bg-slate-900 border-b border-slate-800 flex flex-wrap items-center justify-between gap-4">
-                    <div class="flex items-center gap-3">
-                        <span class="px-2.5 py-1 rounded bg-cyan-500/20 text-cyan-400 font-mono text-xs font-bold border border-cyan-500/30">COM3: 9600,8,N,1</span>
-                        <span class="font-mono text-xs text-slate-400 hidden sm:inline">PROTOCOL: UART_LED_CTRL_V2</span>
-                    </div>
-                    <div class="flex items-center gap-4 font-mono text-xs">
-                        <span class="text-slate-400">TX FRAME: <strong id="uartHexDisplay" class="text-orange-400">0xAA 0x01 0x55</strong></span>
-                        <span class="flex items-center gap-1.5 text-emerald-400">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> ONLINE
-                        </span>
-                    </div>
-                </div>
-
-                <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
-                    
-                    <!-- Left Control Panel (C# WinForms Style Controls) -->
-                    <div class="lg:col-span-5 space-y-6">
-                        <div>
-                            <label class="block font-mono text-xs text-slate-400 uppercase mb-3">1. Chọn Chế độ Hiệu ứng LED (8051 / Arduino)</label>
-                            <div class="grid grid-cols-2 gap-2.5">
-                                <button onclick="setLedMode('center_out')" id="mode_center_out" class="mode-btn px-3.5 py-2.5 rounded-xl bg-cyan-500 text-slate-950 font-mono text-xs font-bold transition-all text-left flex items-center gap-2">
-                                    <i class="fa-solid fa-arrows-left-right"></i> Sáng đuổi từ tâm
-                                </button>
-                                <button onclick="setLedMode('blink')" id="mode_blink" class="mode-btn px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 font-mono text-xs font-semibold transition-all text-left flex items-center gap-2">
-                                    <i class="fa-solid fa-bolt"></i> Nhấp nháy toàn bộ
-                                </button>
-                                <button onclick="setLedMode('running')" id="mode_running" class="mode-btn px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 font-mono text-xs font-semibold transition-all text-left flex items-center gap-2">
-                                    <i class="fa-solid fa-forward"></i> Dịch bit (Y0 → Y7)
-                                </button>
-                                <button onclick="setLedMode('manual')" id="mode_manual" class="mode-btn px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 font-mono text-xs font-semibold transition-all text-left flex items-center gap-2">
-                                    <i class="fa-solid fa-hand-pointer"></i> Bật/Tắt thủ công
-                                </button>
+                        <div class="p-6 sm:p-8 rounded-2xl bg-industrial-900 border border-slate-800 hover:border-cyan-500/40 transition-all">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-mono text-xs font-semibold">
+                                    ĐÀO TẠO ĐẠI HỌC • LỚP LT ĐĐT K19
+                                </span>
+                                <span class="font-mono text-xs text-slate-400 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-university text-cyan-400"></i> Nam Định
+                                </span>
                             </div>
-                        </div>
-
-                        <!-- PWM Brightness & Speed Sliders -->
-                        <div class="space-y-4 p-4 rounded-xl bg-slate-900/80 border border-slate-800">
-                            <div>
-                                <div class="flex justify-between font-mono text-xs mb-1.5">
-                                    <span class="text-slate-300">Độ sáng PWM (Duty Cycle)</span>
-                                    <span id="pwmValueText" class="text-cyan-400 font-bold">100%</span>
-                                </div>
-                                <input type="range" id="pwmSlider" min="15" max="100" value="100" oninput="updatePwm(this.value)" class="w-full accent-cyan-500 cursor-pointer">
-                            </div>
-
-                            <div>
-                                <div class="flex justify-between font-mono text-xs mb-1.5">
-                                    <span class="text-slate-300">Tốc độ quét Timer (ms)</span>
-                                    <span id="speedValueText" class="text-orange-400 font-bold">250 ms</span>
-                                </div>
-                                <input type="range" id="speedSlider" min="80" max="600" value="250" oninput="updateSpeed(this.value)" class="w-full accent-orange-500 cursor-pointer">
-                            </div>
-                        </div>
-
-                        <!-- PLC Safety Interlock Toggle -->
-                        <div class="flex items-center justify-between p-4 rounded-xl bg-slate-900/80 border border-slate-800">
-                            <div>
-                                <div class="font-mono text-xs font-bold text-white">OMRON G9SP SAFETY INTERLOCK</div>
-                                <div class="text-xs text-slate-400">Khóa liên động an toàn ngõ ra</div>
-                            </div>
-                            <button id="safetyBtn" onclick="toggleSafety()" class="px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-mono text-xs font-bold transition-all">
-                                <i class="fa-solid fa-shield-halved mr-1"></i> NORMAL
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Right Output Visualization (8 LED Array + Serial Log) -->
-                    <div class="lg:col-span-7 flex flex-col justify-between space-y-6">
-                        <!-- 8 LED Hardware Board Representation -->
-                        <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
-                            <div class="flex items-center justify-between mb-5">
-                                <span class="font-mono text-xs text-slate-400">PORT P1 / PLC OUTPUT MODULE (QY40P)</span>
-                                <span id="portBinaryText" class="font-mono text-xs text-cyan-400">BIN: 00011000</span>
-                            </div>
-
-                            <div class="grid grid-cols-4 sm:grid-cols-8 gap-3" id="ledContainer">
-                                <!-- 8 LEDs generated cleanly -->
-                                <button onclick="toggleSingleLed(0)" class="led-unit flex flex-col items-center p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-600 transition-all">
-                                    <div id="led-0" class="w-6 h-6 rounded-full bg-slate-800 transition-all duration-150 mb-2"></div>
-                                    <span class="font-mono text-[11px] text-slate-400">Y0/D0</span>
-                                </button>
-                                <button onclick="toggleSingleLed(1)" class="led-unit flex flex-col items-center p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-600 transition-all">
-                                    <div id="led-1" class="w-6 h-6 rounded-full bg-slate-800 transition-all duration-150 mb-2"></div>
-                                    <span class="font-mono text-[11px] text-slate-400">Y1/D1</span>
-                                </button>
-                                <button onclick="toggleSingleLed(2)" class="led-unit flex flex-col items-center p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-600 transition-all">
-                                    <div id="led-2" class="w-6 h-6 rounded-full bg-slate-800 transition-all duration-150 mb-2"></div>
-                                    <span class="font-mono text-[11px] text-slate-400">Y2/D2</span>
-                                </button>
-                                <button onclick="toggleSingleLed(3)" class="led-unit flex flex-col items-center p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-600 transition-all">
-                                    <div id="led-3" class="w-6 h-6 rounded-full bg-slate-800 transition-all duration-150 mb-2"></div>
-                                    <span class="font-mono text-[11px] text-slate-400">Y3/D3</span>
-                                </button>
-                                <button onclick="toggleSingleLed(4)" class="led-unit flex flex-col items-center p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-600 transition-all">
-                                    <div id="led-4" class="w-6 h-6 rounded-full bg-slate-800 transition-all duration-150 mb-2"></div>
-                                    <span class="font-mono text-[11px] text-slate-400">Y4/D4</span>
-                                </button>
-                                <button onclick="toggleSingleLed(5)" class="led-unit flex flex-col items-center p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-600 transition-all">
-                                    <div id="led-5" class="w-6 h-6 rounded-full bg-slate-800 transition-all duration-150 mb-2"></div>
-                                    <span class="font-mono text-[11px] text-slate-400">Y5/D5</span>
-                                </button>
-                                <button onclick="toggleSingleLed(6)" class="led-unit flex flex-col items-center p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-600 transition-all">
-                                    <div id="led-6" class="w-6 h-6 rounded-full bg-slate-800 transition-all duration-150 mb-2"></div>
-                                    <span class="font-mono text-[11px] text-slate-400">Y6/D6</span>
-                                </button>
-                                <button onclick="toggleSingleLed(7)" class="led-unit flex flex-col items-center p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-600 transition-all">
-                                    <div id="led-7" class="w-6 h-6 rounded-full bg-slate-800 transition-all duration-150 mb-2"></div>
-                                    <span class="font-mono text-[11px] text-slate-400">Y7/D7</span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Live Serial Console Log -->
-                        <div class="p-4 rounded-xl bg-black/80 border border-slate-800 font-mono text-xs h-36 overflow-y-auto space-y-1.5" id="serialMonitorLog">
-                            <div class="text-slate-500">[SYSTEM] SerialPort COM3 initialized at 9600 bps...</div>
-                            <div class="text-cyan-400">[TX -> MCU] Mode: CENTER_OUT | PWM: 100%</div>
-                            <div class="text-emerald-400">[RX <- MCU] ACK_OK (0x06) - Executing pattern</div>
+                            <h3 class="text-xl sm:text-2xl font-bold text-white">Trường Đại học Sư phạm Kỹ thuật Nam Định (NUTE)</h3>
+                            <p class="text-orange-400 font-medium text-sm mt-1 mb-4">Chuyên ngành: Kỹ thuật Điện - Điện tử (Lớp LT ĐĐT K19)</p>
+                            
+                            <ul class="space-y-2.5 text-sm text-slate-300">
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-angle-right text-cyan-400 mt-1"></i>
+                                    <span>Nắm vững lý thuyết và thực hành hệ thống cung cấp điện, truyền động điện, trang bị điện công nghiệp và thiết kế bản vẽ kỹ thuật trên <strong>AutoCAD 2022</strong>.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-angle-right text-cyan-400 mt-1"></i>
+                                    <span>Hoàn thành xuất sắc các đồ án cơ sở và đồ án chuyên ngành: Thiết kế mạch điện tử tương tự/số trên <strong>Proteus 8.10</strong>, lập trình họ vi điều khiển <strong>8051 (Keil C / Assembly)</strong> và giao tiếp máy tính <strong>C# WinForms</strong>.</span>
+                                </li>
+                            </ul>
                         </div>
                     </div>
 
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- ==================== 6. CONTACT SECTION ==================== -->
-    <section id="contact" class="py-20 md:py-24 bg-industrial-950">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-                
-                <!-- Contact Details -->
-                <div class="lg:col-span-5 space-y-6">
-                    <div>
-                        <div class="flex items-center gap-2 text-orange-400 font-mono text-xs uppercase tracking-widest mb-2">
-                            <i class="fa-solid fa-satellite-dish"></i>
-                            <span data-i18n="contact_tag">KẾT NỐI CÔNG VIỆC</span>
+        <!-- ==================== 5. INTERACTIVE HMI & UART SIMULATOR ==================== -->
+        <section id="hmi-demo" class="py-20 md:py-24 bg-industrial-900/60 border-b border-slate-800/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mb-12">
+                    <div class="flex items-center gap-2 text-emerald-400 font-mono text-xs uppercase tracking-widest mb-2">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span data-i18n="demo_tag">INTERACTIVE CONTROL PANEL</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight" data-i18n="demo_title">
+                        Mô phỏng Trạm Điều khiển I/O & Truyền thông UART
+                    </h2>
+                    <p class="text-slate-400 mt-3 text-base" data-i18n="demo_desc">
+                        Trải nghiệm trực tiếp mô-đun mô phỏng giao thức điều khiển 8 LED qua cổng COM (9600 baud) kết hợp giám sát trạng thái ngõ vào/ra PLC Q-Series.
+                    </p>
+                </div>
+
+                <!-- Interactive Dashboard Box -->
+                <div class="rounded-2xl bg-industrial-950 border border-slate-800 shadow-2xl overflow-hidden">
+                    <!-- Top HMI Status Bar -->
+                    <div class="px-6 py-4 bg-slate-900 border-b border-slate-800 flex flex-wrap items-center justify-between gap-4">
+                        <div class="flex items-center gap-3">
+                            <span class="px-2.5 py-1 rounded bg-cyan-500/20 text-cyan-400 font-mono text-xs font-bold border border-cyan-500/30">COM3: 9600,8,N,1</span>
+                            <span class="font-mono text-xs text-slate-400 hidden sm:inline">PROTOCOL: UART_LED_CTRL_V2</span>
                         </div>
-                        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight" data-i18n="contact_title">
-                            Liên hệ & Hợp tác Kỹ thuật
-                        </h2>
-                        <p class="text-slate-400 mt-3 text-base" data-i18n="contact_desc">
-                            Sẵn sàng trao đổi về cơ hội nghề nghiệp trong lĩnh vực Tự động hóa công nghiệp, tích hợp hệ thống PLC/Servo, bảo trì dây chuyền sản xuất và phát triển thiết bị nhúng.
-                        </p>
+                        <div class="flex items-center gap-4 font-mono text-xs">
+                            <span class="text-slate-400">TX FRAME: <strong id="uartHexDisplay" class="text-orange-400">0xAA 0x01 0x55</strong></span>
+                            <span class="flex items-center gap-1.5 text-emerald-400">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> ONLINE
+                            </span>
+                        </div>
                     </div>
 
-                    <div class="space-y-4 pt-2">
-                        <div class="flex items-start gap-4 p-4 rounded-xl bg-industrial-900 border border-slate-800">
-                            <div class="w-10 h-10 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0">
-                                <i class="fa-solid fa-user-tie"></i>
-                            </div>
+                    <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+                        
+                        <!-- Left Control Panel (C# WinForms Style Controls) -->
+                        <div class="lg:col-span-5 space-y-6">
                             <div>
-                                <div class="text-xs font-mono text-slate-400">KỸ SƯ PHỤ TRÁCH</div>
-                                <div class="text-white font-semibold">Vũ Trung Anh</div>
-                                <div class="text-xs text-slate-400 mt-0.5">Kỹ thuật Điện - Điện tử (LT ĐĐT K19 - NUTE)</div>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start gap-4 p-4 rounded-xl bg-industrial-900 border border-slate-800">
-                            <div class="w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/30 flex items-center justify-center text-orange-400 shrink-0">
-                                <i class="fa-solid fa-building"></i>
-                            </div>
-                            <div>
-                                <div class="text-xs font-mono text-slate-400">ĐƠN VỊ CÔNG TÁC</div>
-                                <div class="text-white font-semibold">LG Display Vietnam Hải Phòng</div>
-                                <div class="text-xs text-slate-400 mt-0.5">Khu Công nghiệp Tràng Duệ, An Dương, Hải Phòng</div>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start gap-4 p-4 rounded-xl bg-industrial-900 border border-slate-800">
-                            <div class="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
-                                <i class="fa-solid fa-envelope"></i>
-                            </div>
-                            <div class="flex-1">
-                                <div class="text-xs font-mono text-slate-400">EMAIL LIÊN HỆ TRỰC TIẾP</div>
-                                <div class="flex items-center justify-between gap-2 mt-0.5">
-                                    <span id="emailText" class="text-white font-mono text-sm">vutrunganh.automation@gmail.com</span>
-                                    <button onclick="copyEmail()" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-mono text-cyan-400 border border-slate-700 transition-colors" title="Sao chép Email">
-                                        <i class="fa-regular fa-copy"></i> Copy
+                                <label class="block font-mono text-xs text-slate-400 uppercase mb-3">1. Chọn Chế độ Hiệu ứng LED (8051 / Arduino)</label>
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <button onclick="setLedMode('center_out')" id="mode_center_out" class="mode-btn px-3.5 py-2.5 rounded-xl bg-cyan-500 text-slate-950 font-mono text-xs font-bold transition-all text-left flex items-center gap-2">
+                                        <i class="fa-solid fa-arrows-left-right"></i> Sáng đuổi từ tâm
+                                    </button>
+                                    <button onclick="setLedMode('blink')" id="mode_blink" class="mode-btn px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 font-mono text-xs font-semibold transition-all text-left flex items-center gap-2">
+                                        <i class="fa-solid fa-bolt"></i> Nhấp nháy toàn bộ
+                                    </button>
+                                    <button onclick="setLedMode('running')" id="mode_running" class="mode-btn px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 font-mono text-xs font-semibold transition-all text-left flex items-center gap-2">
+                                        <i class="fa-solid fa-forward"></i> Dịch bit (Y0 → Y7)
+                                    </button>
+                                    <button onclick="setLedMode('manual')" id="mode_manual" class="mode-btn px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 font-mono text-xs font-semibold transition-all text-left flex items-center gap-2">
+                                        <i class="fa-solid fa-hand-pointer"></i> Bật/Tắt thủ công
                                     </button>
                                 </div>
                             </div>
+
+                            <!-- PWM Brightness & Speed Sliders -->
+                            <div class="space-y-4 p-4 rounded-xl bg-slate-900/80 border border-slate-800">
+                                <div>
+                                    <div class="flex justify-between font-mono text-xs mb-1.5">
+                                        <span class="text-slate-300">Độ sáng PWM (Duty Cycle)</span>
+                                        <span id="pwmValueText" class="text-cyan-400 font-bold">100%</span>
+                                    </div>
+                                    <input type="range" id="pwmSlider" min="15" max="100" value="100" oninput="updatePwm(this.value)" class="w-full accent-cyan-500 cursor-pointer">
+                                </div>
+
+                                <div>
+                                    <div class="flex justify-between font-mono text-xs mb-1.5">
+                                        <span class="text-slate-300">Tốc độ quét Timer (ms)</span>
+                                        <span id="speedValueText" class="text-orange-400 font-bold">250 ms</span>
+                                    </div>
+                                    <input type="range" id="speedSlider" min="80" max="600" value="250" oninput="updateSpeed(this.value)" class="w-full accent-orange-500 cursor-pointer">
+                                </div>
+                            </div>
+
+                            <!-- PLC Safety Interlock Toggle -->
+                            <div class="flex items-center justify-between p-4 rounded-xl bg-slate-900/80 border border-slate-800">
+                                <div>
+                                    <div class="font-mono text-xs font-bold text-white">OMRON G9SP SAFETY INTERLOCK</div>
+                                    <div class="text-xs text-slate-400">Khóa liên động an toàn ngõ ra</div>
+                                </div>
+                                <button id="safetyBtn" onclick="toggleSafety()" class="px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-mono text-xs font-bold transition-all">
+                                    <i class="fa-solid fa-shield-halved mr-1"></i> NORMAL
+                                </button>
+                            </div>
                         </div>
+
+                        <!-- Right Output Visualization (8 LED Array + Serial Log) -->
+                        <div class="lg:col-span-7 flex flex-col justify-between space-y-6">
+                            <!-- 8 LED Hardware Board Representation -->
+                            <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+                                <div class="flex items-center justify-between mb-5">
+                                    <span class="font-mono text-xs text-slate-400">PORT P1 / PLC OUTPUT MODULE (QY40P)</span>
+                                    <span id="portBinaryText" class="font-mono text-xs text-cyan-400">BIN: 00011000</span>
+                                </div>
+
+                                <div class="grid grid-cols-4 sm:grid-cols-8 gap-3" id="ledContainer">
+                                    <button onclick="toggleSingleLed(0)" class="led-unit flex flex-col items-center p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-600 transition-all">
+                                        <div id="led-0" class="w-6 h-6 rounded-full bg-slate-800 transition-all duration-150 mb-2"></div>
+                                        <span class="font-mono text-[11px] text-slate-400">Y0/D0</span>
+                                    </button>
+                                    <button onclick="toggleSingleLed(1)" class="led-unit flex flex-col items-center p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-600 transition-all">
+                                        <div id="led-1" class="w-6 h-6 rounded-full bg-slate-800 transition-all duration-150 mb-2"></div>
+                                        <span class="font-mono text-[11px] text-slate-400">Y1/D1</span>
+                                    </button>
+                                    <button onclick="toggleSingleLed(2)" class="led-unit flex flex-col items-center p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-600 transition-all">
+                                        <div id="led-2" class="w-6 h-6 rounded-full bg-slate-800 transition-all duration-150 mb-2"></div>
+                                        <span class="font-mono text-[11px] text-slate-400">Y2/D2</span>
+                                    </button>
+                                    <button onclick="toggleSingleLed(3)" class="led-unit flex flex-col items-center p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-600 transition-all">
+                                        <div id="led-3" class="w-6 h-6 rounded-full bg-slate-800 transition-all duration-150 mb-2"></div>
+                                        <span class="font-mono text-[11px] text-slate-400">Y3/D3</span>
+                                    </button>
+                                    <button onclick="toggleSingleLed(4)" class="led-unit flex flex-col items-center p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-600 transition-all">
+                                        <div id="led-4" class="w-6 h-6 rounded-full bg-slate-800 transition-all duration-150 mb-2"></div>
+                                        <span class="font-mono text-[11px] text-slate-400">Y4/D4</span>
+                                    </button>
+                                    <button onclick="toggleSingleLed(5)" class="led-unit flex flex-col items-center p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-600 transition-all">
+                                        <div id="led-5" class="w-6 h-6 rounded-full bg-slate-800 transition-all duration-150 mb-2"></div>
+                                        <span class="font-mono text-[11px] text-slate-400">Y5/D5</span>
+                                    </button>
+                                    <button onclick="toggleSingleLed(6)" class="led-unit flex flex-col items-center p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-600 transition-all">
+                                        <div id="led-6" class="w-6 h-6 rounded-full bg-slate-800 transition-all duration-150 mb-2"></div>
+                                        <span class="font-mono text-[11px] text-slate-400">Y6/D6</span>
+                                    </button>
+                                    <button onclick="toggleSingleLed(7)" class="led-unit flex flex-col items-center p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-600 transition-all">
+                                        <div id="led-7" class="w-6 h-6 rounded-full bg-slate-800 transition-all duration-150 mb-2"></div>
+                                        <span class="font-mono text-[11px] text-slate-400">Y7/D7</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Live Serial Console Log -->
+                            <div class="p-4 rounded-xl bg-black/80 border border-slate-800 font-mono text-xs h-36 overflow-y-auto space-y-1.5" id="serialMonitorLog">
+                                <div class="text-slate-500">[SYSTEM] SerialPort COM3 initialized at 9600 bps...</div>
+                                <div class="text-cyan-400">[TX -> MCU] Mode: CENTER_OUT | PWM: 100%</div>
+                                <div class="text-emerald-400">[RX <- MCU] ACK_OK (0x06) - Executing pattern</div>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
+            </div>
+        </section>
 
-                <!-- Direct Message Form -->
-                <div class="lg:col-span-7">
-                    <form id="contactForm" onsubmit="handleContactSubmit(event)" class="p-6 sm:p-8 rounded-2xl bg-industrial-900 border border-slate-800 space-y-5 shadow-xl">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                            <div>
-                                <label class="block text-xs font-mono text-slate-400 uppercase mb-2" data-i18n="form_name">Họ và tên / Đơn vị *</label>
-                                <input type="text" id="senderName" required placeholder="Nguyễn Văn A - Công ty..." class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-cyan-500 focus:outline-none text-white text-sm transition-colors">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-mono text-slate-400 uppercase mb-2" data-i18n="form_email">Email liên hệ *</label>
-                                <input type="email" id="senderEmail" required placeholder="contact@company.com" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-cyan-500 focus:outline-none text-white text-sm transition-colors">
-                            </div>
-                        </div>
-
+        <!-- ==================== 6. CONTACT SECTION ==================== -->
+        <section id="contact" class="py-20 md:py-24 bg-industrial-950">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                    
+                    <!-- Contact Details -->
+                    <div class="lg:col-span-5 space-y-6">
                         <div>
-                            <label class="block text-xs font-mono text-slate-400 uppercase mb-2" data-i18n="form_subject">Chủ đề trao đổi</label>
-                            <select id="senderSubject" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-cyan-500 focus:outline-none text-white text-sm transition-colors">
-                                <option value="Tuyển dụng Kỹ sư Tự động hóa / PLC">Tuyển dụng Kỹ sư Tự động hóa / PLC</option>
-                                <option value="Hợp tác Dự án Nhúng / CNC / Phần mềm">Hợp tác Dự án Nhúng / CNC / Phần mềm</option>
-                                <option value="Trao đổi Kỹ thuật & Bảo trì Hệ thống">Trao đổi Kỹ thuật & Bảo trì Hệ thống</option>
-                            </select>
+                            <div class="flex items-center gap-2 text-orange-400 font-mono text-xs uppercase tracking-widest mb-2">
+                                <i class="fa-solid fa-satellite-dish"></i>
+                                <span data-i18n="contact_tag">KẾT NỐI CÔNG VIỆC</span>
+                            </div>
+                            <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight" data-i18n="contact_title">
+                                Liên hệ & Hợp tác Kỹ thuật
+                            </h2>
+                            <p class="text-slate-400 mt-3 text-base" data-i18n="contact_desc">
+                                Sẵn sàng trao đổi về cơ hội nghề nghiệp trong lĩnh vực Tự động hóa công nghiệp, tích hợp hệ thống PLC/Servo, bảo trì dây chuyền sản xuất và phát triển thiết bị nhúng.
+                            </p>
                         </div>
 
-                        <div>
-                            <label class="block text-xs font-mono text-slate-400 uppercase mb-2" data-i18n="form_msg">Nội dung chi tiết *</label>
-                            <textarea id="senderMessage" rows="4" required placeholder="Nhập nội dung lời nhắn hoặc yêu cầu kỹ thuật..." class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-cyan-500 focus:outline-none text-white text-sm transition-colors"></textarea>
-                        </div>
+                        <div class="space-y-4 pt-2">
+                            <div class="flex items-start gap-4 p-4 rounded-xl bg-industrial-900 border border-slate-800">
+                                <div class="w-10 h-10 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0">
+                                    <i class="fa-solid fa-user-tie"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-mono text-slate-400">KỸ SƯ PHỤ TRÁCH</div>
+                                    <div class="text-white font-semibold">Vũ Trung Anh</div>
+                                    <div class="text-xs text-slate-400 mt-0.5">Kỹ thuật Điện - Điện tử (LT ĐĐT K19 - NUTE)</div>
+                                </div>
+                            </div>
 
-                        <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold text-sm sm:text-base shadow-lg shadow-cyan-500/20 flex items-center justify-center gap-2 transition-all">
-                            <i class="fa-solid fa-paper-plane"></i>
-                            <span data-i18n="form_submit">Gửi Tin Nhắn Trực Tiếp</span>
-                        </button>
-                    </form>
+                            <div class="flex items-start gap-4 p-4 rounded-xl bg-industrial-900 border border-slate-800">
+                                <div class="w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/30 flex items-center justify-center text-orange-400 shrink-0">
+                                    <i class="fa-solid fa-building"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-mono text-slate-400">ĐƠN VỊ CÔNG TÁC</div>
+                                    <div class="text-white font-semibold">LG Display Vietnam Hải Phòng</div>
+                                    <div class="text-xs text-slate-400 mt-0.5">Khu Công nghiệp Tràng Duệ, An Dương, Hải Phòng</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4 p-4 rounded-xl bg-industrial-900 border border-slate-800">
+                                <div class="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="text-xs font-mono text-slate-400">EMAIL LIÊN HỆ TRỰC TIẾP</div>
+                                    <div class="flex items-center justify-between gap-2 mt-0.5">
+                                        <span id="emailText" class="text-white font-mono text-sm">vutrunganh.automation@gmail.com</span>
+                                        <button onclick="copyEmail()" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-mono text-cyan-400 border border-slate-700 transition-colors" title="Sao chép Email">
+                                            <i class="fa-regular fa-copy"></i> Copy
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Direct Message Form -->
+                    <div class="lg:col-span-7">
+                        <form id="contactForm" onsubmit="handleContactSubmit(event)" class="p-6 sm:p-8 rounded-2xl bg-industrial-900 border border-slate-800 space-y-5 shadow-xl">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-xs font-mono text-slate-400 uppercase mb-2" data-i18n="form_name">Họ và tên / Đơn vị *</label>
+                                    <input type="text" id="senderName" required placeholder="Nguyễn Văn A - Công ty..." class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-cyan-500 focus:outline-none text-white text-sm transition-colors">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-mono text-slate-400 uppercase mb-2" data-i18n="form_email">Email liên hệ *</label>
+                                    <input type="email" id="senderEmail" required placeholder="contact@company.com" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-cyan-500 focus:outline-none text-white text-sm transition-colors">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-mono text-slate-400 uppercase mb-2" data-i18n="form_subject">Chủ đề trao đổi</label>
+                                <select id="senderSubject" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-cyan-500 focus:outline-none text-white text-sm transition-colors">
+                                    <option value="Tuyển dụng Kỹ sư Tự động hóa / PLC">Tuyển dụng Kỹ sư Tự động hóa / PLC</option>
+                                    <option value="Hợp tác Dự án Nhúng / CNC / Phần mềm">Hợp tác Dự án Nhúng / CNC / Phần mềm</option>
+                                    <option value="Trao đổi Kỹ thuật & Bảo trì Hệ thống">Trao đổi Kỹ thuật & Bảo trì Hệ thống</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-mono text-slate-400 uppercase mb-2" data-i18n="form_msg">Nội dung chi tiết *</label>
+                                <textarea id="senderMessage" rows="4" required placeholder="Nhập nội dung lời nhắn hoặc yêu cầu kỹ thuật..." class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-cyan-500 focus:outline-none text-white text-sm transition-colors"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold text-sm sm:text-base shadow-lg shadow-cyan-500/20 flex items-center justify-center gap-2 transition-all">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span data-i18n="form_submit">Gửi Tin Nhắn Trực Tiếp</span>
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ======================================================================== -->
+    <!-- ==================== SUB-PAGE 1: TÀI LIỆU (DOCUMENTS) ================== -->
+    <!-- ======================================================================== -->
+    <section id="documentsPageView" class="hidden min-h-screen pt-28 pb-20 bg-grid-pattern bg-tech-grid relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <!-- Back Button & Page Header -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
+                <div>
+                    <button onclick="switchPage('main', 'home')" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-mono text-cyan-400 mb-4 transition-colors">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span data-i18n="btn_back_home">Quay lại Trang chủ</span>
+                    </button>
+                    <div class="flex items-center gap-2 text-cyan-400 font-mono text-xs uppercase tracking-widest mb-1">
+                        <i class="fa-solid fa-folder-open"></i>
+                        <span data-i18n="docs_tag">KHO LƯU TRỮ KỸ THUẬT</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight" data-i18n="docs_title">
+                        Tài liệu Kỹ thuật & Bản vẽ
+                    </h1>
+                    <p class="text-slate-400 mt-2 text-sm sm:text-base" data-i18n="docs_desc">
+                        Lưu trữ, phân loại và tải lên nhanh các tài liệu PLC, Servo, sơ đồ mạch điện tử, tài liệu SOP hoặc liên kết Google Drive / GitHub.
+                    </p>
+                </div>
+                <div class="px-4 py-3 rounded-xl bg-industrial-900 border border-slate-800 font-mono text-xs text-slate-300 shrink-0">
+                    <div class="text-slate-500">STORAGE ENGINE</div>
+                    <div class="text-cyan-400 font-bold mt-0.5 flex items-center gap-2">
+                        <i class="fa-solid fa-database"></i>
+                        <span id="docCountBadge">3 tài liệu</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upload New Document Panel -->
+            <div class="mb-10 rounded-2xl bg-industrial-900/95 border border-cyan-500/30 shadow-2xl overflow-hidden">
+                <div class="px-6 py-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-cloud-arrow-up text-cyan-400"></i>
+                        <h2 class="font-bold text-white text-sm sm:text-base" data-i18n="docs_upload_title">Tải lên Tài liệu Mới</h2>
+                    </div>
+                    <span class="font-mono text-[11px] text-slate-400">PDF / DOCX / XLSX / PPTX / ZIP / IMG / LINK</span>
                 </div>
 
+                <form id="docUploadForm" onsubmit="handleDocUpload(event)" class="p-6 grid grid-cols-1 md:grid-cols-12 gap-5">
+                    <div class="md:col-span-5">
+                        <label class="block text-xs font-mono text-slate-400 uppercase mb-1.5" data-i18n="doc_form_title">Tiêu đề tài liệu *</label>
+                        <input type="text" id="docTitle" required placeholder="VD: Hướng dẫn cấu hình CC-Link IE QJ71GF11-T2" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 focus:border-cyan-500 focus:outline-none text-white text-sm">
+                    </div>
+
+                    <div class="md:col-span-3">
+                        <label class="block text-xs font-mono text-slate-400 uppercase mb-1.5" data-i18n="doc_form_cat">Danh mục *</label>
+                        <select id="docCategory" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 focus:border-cyan-500 focus:outline-none text-white text-sm">
+                            <option value="PLC & HMI">PLC & HMI</option>
+                            <option value="Servo & Biến tần">Servo & Biến tần</option>
+                            <option value="Điện tử & Nhúng">Điện tử & Nhúng</option>
+                            <option value="Bản vẽ & SOP">Bản vẽ & SOP</option>
+                        </select>
+                    </div>
+
+                    <div class="md:col-span-4">
+                        <label class="block text-xs font-mono text-slate-400 uppercase mb-1.5" data-i18n="doc_form_link">Link Google Drive / GitHub (Tùy chọn)</label>
+                        <input type="url" id="docLink" placeholder="https://drive.google.com/..." class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 focus:border-cyan-500 focus:outline-none text-white text-sm">
+                    </div>
+
+                    <div class="md:col-span-6">
+                        <label class="block text-xs font-mono text-slate-400 uppercase mb-1.5" data-i18n="doc_form_desc">Mô tả ngắn</label>
+                        <input type="text" id="docDesc" placeholder="Ghi chú nội dung chính, mã thiết bị hoặc phiên bản..." class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 focus:border-cyan-500 focus:outline-none text-white text-sm">
+                    </div>
+
+                    <div class="md:col-span-4">
+                        <label class="block text-xs font-mono text-slate-400 uppercase mb-1.5" data-i18n="doc_form_file">Hoặc chọn File từ máy tính</label>
+                        <input type="file" id="docFile" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip,.rar,.txt,image/*" class="w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-mono file:font-semibold file:bg-slate-800 file:text-cyan-400 hover:file:bg-slate-700 cursor-pointer bg-slate-950 border border-slate-800 rounded-xl p-1">
+                    </div>
+
+                    <div class="md:col-span-2 flex items-end">
+                        <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm shadow-lg shadow-cyan-500/20 flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-solid fa-plus"></i>
+                            <span data-i18n="btn_upload_save">Lưu tài liệu</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Category Filter Bar -->
+            <div class="flex flex-wrap items-center gap-2 mb-8" id="docFilterBar">
+                <button onclick="filterDocuments('all')" data-doc-filter="all" class="doc-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-cyan-500 text-slate-950 transition-all" data-i18n="filter_all_simple">Tất cả</button>
+                <button onclick="filterDocuments('PLC & HMI')" data-doc-filter="PLC & HMI" class="doc-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all">PLC & HMI</button>
+                <button onclick="filterDocuments('Servo & Biến tần')" data-doc-filter="Servo & Biến tần" class="doc-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all">Servo & Biến tần</button>
+                <button onclick="filterDocuments('Điện tử & Nhúng')" data-doc-filter="Điện tử & Nhúng" class="doc-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all">Điện tử & Nhúng</button>
+                <button onclick="filterDocuments('Bản vẽ & SOP')" data-doc-filter="Bản vẽ & SOP" class="doc-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all">Bản vẽ & SOP</button>
+            </div>
+
+            <!-- Documents List Grid -->
+            <div id="documentsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Rendered dynamically by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================== -->
+    <!-- ==================== SUB-PAGE 2: ĐÀO TẠO (TRAINING) ==================== -->
+    <!-- ======================================================================== -->
+    <section id="trainingPageView" class="hidden min-h-screen pt-28 pb-20 bg-grid-pattern bg-tech-grid relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <!-- Back Button & Page Header -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
+                <div>
+                    <button onclick="switchPage('main', 'home')" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-mono text-orange-400 mb-4 transition-colors">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span data-i18n="btn_back_home">Quay lại Trang chủ</span>
+                    </button>
+                    <div class="flex items-center gap-2 text-orange-400 font-mono text-xs uppercase tracking-widest mb-1">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                        <span data-i18n="train_tag">HỆ THỐNG ĐÀO TẠO NỘI BỘ</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight" data-i18n="train_title">
+                        Giáo trình & Lộ trình Đào tạo Kỹ thuật
+                    </h1>
+                    <p class="text-slate-400 mt-2 text-sm sm:text-base" data-i18n="train_desc">
+                        Quản lý bài giảng nâng bậc kỹ thuật viên (Level 0 → Level 1), hướng dẫn chẩn đoán mạng PLC/Servo và quy trình an toàn vận hành máy (SOP).
+                    </p>
+                </div>
+            </div>
+
+            <!-- Training Roadmap Stats -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-10">
+                <div class="p-5 rounded-2xl bg-industrial-900 border border-slate-800 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-xl shrink-0">
+                        <i class="fa-solid fa-stairs"></i>
+                    </div>
+                    <div>
+                        <div class="font-mono text-xs text-slate-400" data-i18n="train_stat_1">LỘ TRÌNH CHUẨN</div>
+                        <div class="text-xl font-bold text-white">Level 0 → Level 1</div>
+                    </div>
+                </div>
+                <div class="p-5 rounded-2xl bg-industrial-900 border border-slate-800 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-orange-500/10 border border-orange-500/30 flex items-center justify-center text-orange-400 text-xl shrink-0">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <div>
+                        <div class="font-mono text-xs text-slate-400" data-i18n="train_stat_2">TỔNG SỐ HỌC PHẦN</div>
+                        <div id="trainingCountStat" class="text-xl font-bold text-white">3 giáo trình</div>
+                    </div>
+                </div>
+                <div class="p-5 rounded-2xl bg-industrial-900 border border-slate-800 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl shrink-0">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <div class="font-mono text-xs text-slate-400" data-i18n="train_stat_3">TIÊU CHUẨN AN TOÀN</div>
+                        <div class="text-xl font-bold text-white">Omron G9SP & SOP</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upload New Training Module Panel -->
+            <div class="mb-10 rounded-2xl bg-industrial-900/95 border border-orange-500/30 shadow-2xl overflow-hidden">
+                <div class="px-6 py-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-file-circle-plus text-orange-400"></i>
+                        <h2 class="font-bold text-white text-sm sm:text-base" data-i18n="train_upload_title">Thêm Giáo trình / Bài giảng Mới</h2>
+                    </div>
+                    <span class="font-mono text-[11px] text-slate-400">SLIDE / PDF / VIDEO LINK / SOP</span>
+                </div>
+
+                <form id="trainingUploadForm" onsubmit="handleTrainingUpload(event)" class="p-6 grid grid-cols-1 md:grid-cols-12 gap-5">
+                    <div class="md:col-span-5">
+                        <label class="block text-xs font-mono text-slate-400 uppercase mb-1.5" data-i18n="train_form_title">Tên bài giảng / Học phần *</label>
+                        <input type="text" id="trainTitle" required placeholder="VD: Cài đặt biến tần Delta VFD-MS300 cơ bản" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 focus:border-orange-500 focus:outline-none text-white text-sm">
+                    </div>
+
+                    <div class="md:col-span-3">
+                        <label class="block text-xs font-mono text-slate-400 uppercase mb-1.5" data-i18n="train_form_level">Cấp độ đào tạo *</label>
+                        <select id="trainLevel" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 focus:border-orange-500 focus:outline-none text-white text-sm">
+                            <option value="Level 0">Level 0 (Cơ bản)</option>
+                            <option value="Level 1">Level 1 (Thực hành)</option>
+                            <option value="Chuyên sâu PLC/Servo">Chuyên sâu PLC/Servo</option>
+                            <option value="An toàn SOP">An toàn SOP</option>
+                        </select>
+                    </div>
+
+                    <div class="md:col-span-4">
+                        <label class="block text-xs font-mono text-slate-400 uppercase mb-1.5" data-i18n="doc_form_link">Link Google Drive / GitHub (Tùy chọn)</label>
+                        <input type="url" id="trainLink" placeholder="https://drive.google.com/..." class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 focus:border-orange-500 focus:outline-none text-white text-sm">
+                    </div>
+
+                    <div class="md:col-span-6">
+                        <label class="block text-xs font-mono text-slate-400 uppercase mb-1.5" data-i18n="doc_form_desc">Mô tả ngắn</label>
+                        <input type="text" id="trainDesc" placeholder="Mục tiêu bài học, đối tượng kỹ thuật viên, thời lượng..." class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 focus:border-orange-500 focus:outline-none text-white text-sm">
+                    </div>
+
+                    <div class="md:col-span-4">
+                        <label class="block text-xs font-mono text-slate-400 uppercase mb-1.5" data-i18n="doc_form_file">Hoặc chọn File từ máy tính</label>
+                        <input type="file" id="trainFile" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip,.rar,.txt,image/*" class="w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-mono file:font-semibold file:bg-slate-800 file:text-orange-400 hover:file:bg-slate-700 cursor-pointer bg-slate-950 border border-slate-800 rounded-xl p-1">
+                    </div>
+
+                    <div class="md:col-span-2 flex items-end">
+                        <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 font-bold text-sm shadow-lg shadow-orange-500/20 flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-solid fa-plus"></i>
+                            <span data-i18n="btn_upload_train">Lưu giáo trình</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Training Level Filter Bar -->
+            <div class="flex flex-wrap items-center gap-2 mb-8" id="trainFilterBar">
+                <button onclick="filterTrainings('all')" data-train-filter="all" class="train-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-orange-500 text-slate-950 transition-all" data-i18n="filter_all_simple">Tất cả</button>
+                <button onclick="filterTrainings('Level 0')" data-train-filter="Level 0" class="train-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all">Level 0</button>
+                <button onclick="filterTrainings('Level 1')" data-train-filter="Level 1" class="train-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all">Level 1</button>
+                <button onclick="filterTrainings('Chuyên sâu PLC/Servo')" data-train-filter="Chuyên sâu PLC/Servo" class="train-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all">Chuyên sâu PLC/Servo</button>
+                <button onclick="filterTrainings('An toàn SOP')" data-train-filter="An toàn SOP" class="train-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all">An toàn SOP</button>
+            </div>
+
+            <!-- Training Modules Grid -->
+            <div id="trainingGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Rendered dynamically by JS -->
             </div>
         </div>
     </section>
@@ -936,7 +1221,7 @@
                 © 2026 <span class="text-slate-300 font-semibold">VŨ TRUNG ANH</span>. Industrial Automation & Embedded Engineering Portfolio.
             </div>
             <div class="flex items-center space-x-5 text-slate-400 text-sm">
-                <a href="#home" class="hover:text-cyan-400 transition-colors font-mono text-xs">TOP ↑</a>
+                <a href="#home" onclick="switchPage('main', 'home', event)" class="hover:text-cyan-400 transition-colors font-mono text-xs">TOP ↑</a>
                 <span class="text-slate-800">|</span>
                 <span class="font-mono text-xs text-slate-500">NUTE LT ĐĐT K19 • LGD HP</span>
             </div>
@@ -945,7 +1230,7 @@
 
     <!-- ==================== PROJECT DETAIL MODAL ==================== -->
     <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-        <div class="bg-industrial-900 border border-slate-700 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl animate-fadeIn">
+        <div class="bg-industrial-900 border border-slate-700 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
             <!-- Modal Header -->
             <div class="px-6 py-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between sticky top-0 z-10">
                 <span id="modalCategory" class="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-400 font-mono text-xs font-semibold">CATEGORY</span>
@@ -996,7 +1281,542 @@
 
     <!-- ==================== APPLICATION LOGIC (JAVASCRIPT) ==================== -->
     <script>
-        // 1. PROJECT DETAILED DATA FOR MODAL
+        // =========================================================================
+        // 1. SPA PAGE SWITCHING (HOME / DOCUMENTS / TRAINING)
+        // =========================================================================
+        let activePage = 'main';
+
+        function switchPage(page, sectionId = null, event = null) {
+            if (event) event.preventDefault();
+            activePage = page;
+
+            const mainView = document.getElementById('mainPageView');
+            const docsView = document.getElementById('documentsPageView');
+            const trainView = document.getElementById('trainingPageView');
+
+            mainView.classList.add('hidden');
+            docsView.classList.add('hidden');
+            trainView.classList.add('hidden');
+
+            if (page === 'main') {
+                mainView.classList.remove('hidden');
+                if (sectionId) {
+                    setTimeout(() => {
+                        const target = document.getElementById(sectionId);
+                        if (target) target.scrollIntoView({ behavior: 'smooth' });
+                    }, 30);
+                } else {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            } else if (page === 'documents') {
+                docsView.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                renderDocuments();
+            } else if (page === 'training') {
+                trainView.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                renderTrainings();
+            }
+
+            // Highlight active sub-page button in header
+            document.querySelectorAll('.nav-link[data-nav="documents"]').forEach(el => {
+                el.classList.toggle('bg-cyan-500/15', page === 'documents');
+                el.classList.toggle('text-cyan-400', page === 'documents');
+            });
+            document.querySelectorAll('.nav-link[data-nav="training"]').forEach(el => {
+                el.classList.toggle('bg-orange-500/15', page === 'training');
+                el.classList.toggle('text-orange-400', page === 'training');
+            });
+        }
+
+        // =========================================================================
+        // 2. AVATAR UPLOAD & LOCALSTORAGE PERSISTENCE
+        // =========================================================================
+        const AVATAR_STORAGE_KEY = 'vta_portfolio_avatar_v1';
+
+        function triggerAvatarUpload(event = null) {
+            if (event) event.stopPropagation();
+            document.getElementById('avatarInput').click();
+        }
+
+        function handleAvatarUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+                showToast('Vui lòng chọn đúng định dạng tệp hình ảnh!', 'warning');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const base64Data = e.target.result;
+                try {
+                    localStorage.setItem(AVATAR_STORAGE_KEY, base64Data);
+                    applyAvatarUI(base64Data);
+                    showToast('Đã cập nhật ảnh đại diện thành công!', 'success');
+                } catch (err) {
+                    applyAvatarUI(base64Data);
+                    showToast('Ảnh quá lớn để lưu lâu dài, hãy chọn ảnh nhẹ hơn (< 2MB).', 'warning');
+                }
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        function applyAvatarUI(base64Data) {
+            const box = document.getElementById('avatarBox');
+            const placeholder = document.getElementById('avatarPlaceholder');
+            const preview = document.getElementById('avatarPreview');
+            const overlay = document.getElementById('avatarOverlay');
+
+            if (base64Data) {
+                preview.src = base64Data;
+                preview.classList.remove('hidden');
+                placeholder.classList.add('hidden');
+                overlay.classList.remove('hidden');
+                box.classList.remove('border-dashed');
+                box.classList.add('border-solid', 'border-cyan-400/70');
+            } else {
+                preview.src = '';
+                preview.classList.add('hidden');
+                placeholder.classList.remove('hidden');
+                overlay.classList.add('hidden');
+                box.classList.add('border-dashed');
+                box.classList.remove('border-solid', 'border-cyan-400/70');
+            }
+        }
+
+        function removeAvatar(event) {
+            if (event) event.stopPropagation();
+            localStorage.removeItem(AVATAR_STORAGE_KEY);
+            applyAvatarUI(null);
+            showToast('Đã xóa ảnh đại diện.', 'success');
+        }
+
+        function loadSavedAvatar() {
+            const saved = localStorage.getItem(AVATAR_STORAGE_KEY);
+            if (saved) applyAvatarUI(saved);
+        }
+
+        // =========================================================================
+        // 3. DOCUMENTS SUB-PAGE LOGIC (LOCALSTORAGE + UPLOAD + FILTER)
+        // =========================================================================
+        const DOCS_STORAGE_KEY = 'vta_portfolio_docs_v1';
+        let currentDocFilter = 'all';
+
+        const defaultDocuments = [
+            {
+                id: 'doc-1',
+                title: 'Tài liệu Lập trình PLC Mitsubishi Q-Series (GX Works2/3)',
+                category: 'PLC & HMI',
+                desc: 'Tổng hợp cấu trúc khối hàm (FB), định địa chỉ I/O, cấu hình module QD77MS và xử lý mã lỗi CPU Q06UDV.',
+                fileName: 'Mitsubishi_QSeries_GXWorks2_3_Guide.pdf',
+                fileType: 'PDF',
+                date: '2026-01-15',
+                link: '',
+                fileData: null
+            },
+            {
+                id: 'doc-2',
+                title: 'Hướng dẫn Auto-tuning Servo Yaskawa Sigma-5 (SigmaWin+)',
+                category: 'Servo & Biến tần',
+                desc: 'Quy trình cân chỉnh độ cứng vững (Rigidity), triệt rung cộng hưởng và cài đặt thông số Pn cơ bản trên dòng Sigma-5.',
+                fileName: 'Yaskawa_Sigma5_Tuning_SOP.pdf',
+                fileType: 'PDF',
+                date: '2026-02-02',
+                link: '',
+                fileData: null
+            },
+            {
+                id: 'doc-3',
+                title: 'Sơ đồ nguyên lý mạch báo cháy IC LM358 & NTC 10K',
+                category: 'Điện tử & Nhúng',
+                desc: 'Bản vẽ mô phỏng Proteus 8.10, tính toán cầu phân áp nhiệt điện trở NTC 10K và ngưỡng so sánh điện áp LM358.',
+                fileName: 'Fire_Alarm_LM358_NTC10K_Proteus.zip',
+                fileType: 'ZIP',
+                date: '2025-11-20',
+                link: '',
+                fileData: null
+            }
+        ];
+
+        function getDocuments() {
+            try {
+                const raw = localStorage.getItem(DOCS_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : [...defaultDocuments];
+            } catch (e) {
+                return [...defaultDocuments];
+            }
+        }
+
+        function saveDocuments(docs) {
+            try {
+                localStorage.setItem(DOCS_STORAGE_KEY, JSON.stringify(docs));
+                return true;
+            } catch (e) {
+                showToast('Bộ nhớ trình duyệt đầy! Hãy dán link Google Drive/GitHub cho file dung lượng lớn.', 'warning');
+                return false;
+            }
+        }
+
+        function handleDocUpload(e) {
+            e.preventDefault();
+            const title = document.getElementById('docTitle').value.trim();
+            const category = document.getElementById('docCategory').value;
+            const desc = document.getElementById('docDesc').value.trim() || 'Tài liệu kỹ thuật lưu trữ cá nhân.';
+            const link = document.getElementById('docLink').value.trim();
+            const fileInput = document.getElementById('docFile');
+            const file = fileInput.files[0];
+
+            if (!file && !link) {
+                showToast('Vui lòng chọn tệp từ máy tính hoặc dán liên kết tài liệu!', 'warning');
+                return;
+            }
+
+            const docs = getDocuments();
+            const today = new Date().toISOString().split('T')[0];
+
+            if (file) {
+                const ext = file.name.split('.').pop().toUpperCase().slice(0, 5);
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    const newDoc = {
+                        id: 'doc-' + Date.now(),
+                        title,
+                        category,
+                        desc,
+                        fileName: file.name,
+                        fileType: ext || 'FILE',
+                        date: today,
+                        link,
+                        fileData: ev.target.result
+                    };
+                    docs.unshift(newDoc);
+                    if (saveDocuments(docs)) {
+                        document.getElementById('docUploadForm').reset();
+                        renderDocuments();
+                        showToast(`Đã tải lên tài liệu "${title}"!`, 'success');
+                    }
+                };
+                reader.readAsDataURL(file);
+            } else {
+                const newDoc = {
+                    id: 'doc-' + Date.now(),
+                    title,
+                    category,
+                    desc,
+                    fileName: 'External Cloud Link',
+                    fileType: 'LINK',
+                    date: today,
+                    link,
+                    fileData: null
+                };
+                docs.unshift(newDoc);
+                if (saveDocuments(docs)) {
+                    document.getElementById('docUploadForm').reset();
+                    renderDocuments();
+                    showToast(`Đã lưu liên kết tài liệu "${title}"!`, 'success');
+                }
+            }
+        }
+
+        function filterDocuments(cat) {
+            currentDocFilter = cat;
+            document.querySelectorAll('.doc-filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-doc-filter') === cat) {
+                    btn.className = 'doc-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-cyan-500 text-slate-950 transition-all';
+                } else {
+                    btn.className = 'doc-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all';
+                }
+            });
+            renderDocuments();
+        }
+
+        function deleteDocument(id) {
+            const docs = getDocuments().filter(d => d.id !== id);
+            saveDocuments(docs);
+            renderDocuments();
+            showToast('Đã xóa tài liệu khỏi danh sách.', 'success');
+        }
+
+        function openOrDownloadResource(type, id) {
+            const list = type === 'doc' ? getDocuments() : getTrainings();
+            const item = list.find(x => x.id === id);
+            if (!item) return;
+
+            if (item.link) {
+                window.open(item.link, '_blank', 'noopener,noreferrer');
+                return;
+            }
+            if (item.fileData) {
+                const a = document.createElement('a');
+                a.href = item.fileData;
+                a.download = item.fileName || 'document';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                showToast(`Đang tải xuống: ${item.fileName}`, 'success');
+                return;
+            }
+            // Fallback for pre-loaded sample items: generate a clean summary .txt file
+            const sampleText = `TÀI LIỆU KỸ THUẬT - VŨ TRUNG ANH\n====================================\nTiêu đề : ${item.title}\nPhân loại: ${item.category || item.level}\nNgày cập nhật: ${item.date}\nMô tả   : ${item.desc}\n====================================\n(Đây là bản ghi mẫu có sẵn. Bạn có thể tải file PDF/DOCX hoặc dán link Google Drive thực tế ở khung phía trên.)`;
+            const blob = new Blob([sampleText], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${item.id}_summary.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast(`Đang tải bản tóm tắt mẫu: ${item.title}`, 'success');
+        }
+
+        function renderDocuments() {
+            const allDocs = getDocuments();
+            document.getElementById('docCountBadge').textContent = `${allDocs.length} ${currentLang === 'vi' ? 'tài liệu' : 'docs'}`;
+
+            const filtered = currentDocFilter === 'all' ? allDocs : allDocs.filter(d => d.category === currentDocFilter);
+            const grid = document.getElementById('documentsGrid');
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full p-10 rounded-2xl bg-industrial-900 border border-slate-800 text-center text-slate-400 font-mono text-sm">
+                        <i class="fa-regular fa-folder-open text-3xl text-slate-600 mb-3 block"></i>
+                        Chưa có tài liệu nào trong danh mục này.
+                    </div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(doc => `
+                <div class="p-6 rounded-2xl bg-industrial-900 border border-slate-800 hover:border-cyan-500/50 transition-all flex flex-col justify-between shadow-lg">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-2.5 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 font-mono text-[11px] font-semibold">
+                                ${doc.category}
+                            </span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800 text-orange-400 font-mono text-[11px] font-bold">
+                                ${doc.fileType}
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white leading-snug mb-2">${doc.title}</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-4">${doc.desc}</p>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-800/80 space-y-3">
+                        <div class="flex items-center justify-between text-[11px] font-mono text-slate-500">
+                            <span class="truncate max-w-[180px]" title="${doc.fileName}"><i class="fa-regular fa-file-lines mr-1"></i>${doc.fileName}</span>
+                            <span>${doc.date}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="openOrDownloadResource('doc', '${doc.id}')" class="flex-1 py-2 px-3 rounded-lg bg-cyan-500/15 hover:bg-cyan-500 text-cyan-300 hover:text-slate-950 border border-cyan-500/30 font-mono text-xs font-bold transition-all flex items-center justify-center gap-1.5">
+                                <i class="fa-solid ${doc.link ? 'fa-arrow-up-right-from-square' : 'fa-download'}"></i>
+                                <span>${doc.link ? (currentLang === 'vi' ? 'Mở Link' : 'Open Link') : (currentLang === 'vi' ? 'Xem / Tải' : 'View / DL')}</span>
+                            </button>
+                            <button onclick="deleteDocument('${doc.id}')" class="py-2 px-3 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 border border-slate-700 hover:border-rose-500/40 transition-all" title="Xóa tài liệu">
+                                <i class="fa-solid fa-trash-can text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // =========================================================================
+        // 4. TRAINING SUB-PAGE LOGIC (LOCALSTORAGE + UPLOAD + FILTER)
+        // =========================================================================
+        const TRAIN_STORAGE_KEY = 'vta_portfolio_training_v1';
+        let currentTrainFilter = 'all';
+
+        const defaultTrainings = [
+            {
+                id: 'train-1',
+                title: 'Lộ trình Đào tạo Kỹ thuật viên Level 0 → Level 1',
+                level: 'Level 0',
+                desc: 'Chương trình huấn luyện cơ bản về đọc bản vẽ điện, nhận diện cảm biến, thao tác HMI Pro-face và kiểm tra tình trạng thiết bị đầu ca.',
+                fileName: 'Training_Roadmap_L0_to_L1.pptx',
+                fileType: 'PPTX',
+                date: '2026-01-10',
+                link: '',
+                fileData: null
+            },
+            {
+                id: 'train-2',
+                title: 'Chẩn đoán mạng CC-Link & Xử lý sự cố Dây chuyền',
+                level: 'Chuyên sâu PLC/Servo',
+                desc: 'Phân tích đèn trạng thái LED (L.RUN, L.ERR, SD/RD) trên module Master/Remote, cách khoanh vùng đứt cáp và kiểm tra điện trở đầu cuối.',
+                fileName: 'CCLink_Network_Troubleshooting.pdf',
+                fileType: 'PDF',
+                date: '2026-02-05',
+                link: '',
+                fileData: null
+            },
+            {
+                id: 'train-3',
+                title: 'Quy trình An toàn máy & Omron G9SP Safety SOP',
+                level: 'An toàn SOP',
+                desc: 'Tiêu chuẩn khóa liên động cửa an toàn (Door Interlock), cảm biến rèm ánh sáng (Light Curtain) và quy trình Reset mạch E-Stop đúng chuẩn.',
+                fileName: 'Omron_G9SP_Safety_SOP.pdf',
+                fileType: 'PDF',
+                date: '2026-02-18',
+                link: '',
+                fileData: null
+            }
+        ];
+
+        function getTrainings() {
+            try {
+                const raw = localStorage.getItem(TRAIN_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : [...defaultTrainings];
+            } catch (e) {
+                return [...defaultTrainings];
+            }
+        }
+
+        function saveTrainings(items) {
+            try {
+                localStorage.setItem(TRAIN_STORAGE_KEY, JSON.stringify(items));
+                return true;
+            } catch (e) {
+                showToast('Bộ nhớ trình duyệt đầy! Hãy dán link Google Drive/GitHub cho file dung lượng lớn.', 'warning');
+                return false;
+            }
+        }
+
+        function handleTrainingUpload(e) {
+            e.preventDefault();
+            const title = document.getElementById('trainTitle').value.trim();
+            const level = document.getElementById('trainLevel').value;
+            const desc = document.getElementById('trainDesc').value.trim() || 'Giáo trình đào tạo kỹ thuật nội bộ.';
+            const link = document.getElementById('trainLink').value.trim();
+            const fileInput = document.getElementById('trainFile');
+            const file = fileInput.files[0];
+
+            if (!file && !link) {
+                showToast('Vui lòng chọn tệp giáo trình hoặc dán liên kết!', 'warning');
+                return;
+            }
+
+            const items = getTrainings();
+            const today = new Date().toISOString().split('T')[0];
+
+            if (file) {
+                const ext = file.name.split('.').pop().toUpperCase().slice(0, 5);
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    const newItem = {
+                        id: 'train-' + Date.now(),
+                        title,
+                        level,
+                        desc,
+                        fileName: file.name,
+                        fileType: ext || 'FILE',
+                        date: today,
+                        link,
+                        fileData: ev.target.result
+                    };
+                    items.unshift(newItem);
+                    if (saveTrainings(items)) {
+                        document.getElementById('trainingUploadForm').reset();
+                        renderTrainings();
+                        showToast(`Đã thêm giáo trình "${title}"!`, 'success');
+                    }
+                };
+                reader.readAsDataURL(file);
+            } else {
+                const newItem = {
+                    id: 'train-' + Date.now(),
+                    title,
+                    level,
+                    desc,
+                    fileName: 'External Cloud Link',
+                    fileType: 'LINK',
+                    date: today,
+                    link,
+                    fileData: null
+                };
+                items.unshift(newItem);
+                if (saveTrainings(items)) {
+                    document.getElementById('trainingUploadForm').reset();
+                    renderTrainings();
+                    showToast(`Đã lưu liên kết giáo trình "${title}"!`, 'success');
+                }
+            }
+        }
+
+        function filterTrainings(level) {
+            currentTrainFilter = level;
+            document.querySelectorAll('.train-filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-train-filter') === level) {
+                    btn.className = 'train-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-orange-500 text-slate-950 transition-all';
+                } else {
+                    btn.className = 'train-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all';
+                }
+            });
+            renderTrainings();
+        }
+
+        function deleteTraining(id) {
+            const items = getTrainings().filter(t => t.id !== id);
+            saveTrainings(items);
+            renderTrainings();
+            showToast('Đã xóa giáo trình khỏi danh sách.', 'success');
+        }
+
+        function renderTrainings() {
+            const allItems = getTrainings();
+            document.getElementById('trainingCountStat').textContent = `${allItems.length} ${currentLang === 'vi' ? 'giáo trình' : 'modules'}`;
+
+            const filtered = currentTrainFilter === 'all' ? allItems : allItems.filter(t => t.level === currentTrainFilter);
+            const grid = document.getElementById('trainingGrid');
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full p-10 rounded-2xl bg-industrial-900 border border-slate-800 text-center text-slate-400 font-mono text-sm">
+                        <i class="fa-solid fa-chalkboard text-3xl text-slate-600 mb-3 block"></i>
+                        Chưa có giáo trình nào ở cấp độ này.
+                    </div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => `
+                <div class="p-6 rounded-2xl bg-industrial-900 border border-slate-800 hover:border-orange-500/50 transition-all flex flex-col justify-between shadow-lg">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-2.5 py-1 rounded-md bg-orange-500/10 border border-orange-500/30 text-orange-300 font-mono text-[11px] font-semibold">
+                                ${item.level}
+                            </span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800 text-emerald-400 font-mono text-[11px] font-bold">
+                                ${item.fileType}
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white leading-snug mb-2">${item.title}</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-4">${item.desc}</p>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-800/80 space-y-3">
+                        <div class="flex items-center justify-between text-[11px] font-mono text-slate-500">
+                            <span class="truncate max-w-[180px]" title="${item.fileName}"><i class="fa-solid fa-graduation-cap mr-1"></i>${item.fileName}</span>
+                            <span>${item.date}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="openOrDownloadResource('train', '${item.id}')" class="flex-1 py-2 px-3 rounded-lg bg-orange-500/15 hover:bg-orange-500 text-orange-300 hover:text-slate-950 border border-orange-500/30 font-mono text-xs font-bold transition-all flex items-center justify-center gap-1.5">
+                                <i class="fa-solid ${item.link ? 'fa-arrow-up-right-from-square' : 'fa-download'}"></i>
+                                <span>${item.link ? (currentLang === 'vi' ? 'Mở Link' : 'Open Link') : (currentLang === 'vi' ? 'Xem / Tải' : 'View / DL')}</span>
+                            </button>
+                            <button onclick="deleteTraining('${item.id}')" class="py-2 px-3 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 border border-slate-700 hover:border-rose-500/40 transition-all" title="Xóa giáo trình">
+                                <i class="fa-solid fa-trash-can text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // =========================================================================
+        // 5. PROJECT DETAILED DATA & MODAL
+        // =========================================================================
         const projectDetails = [
             {
                 category: "TỰ ĐỘNG HÓA CÔNG NGHIỆP",
@@ -1049,7 +1869,6 @@
             }
         ];
 
-        // 2. MODAL CONTROL FUNCTIONS
         function openProjectModal(index) {
             const data = projectDetails[index];
             if (!data) return;
@@ -1085,7 +1904,6 @@
             document.body.style.overflow = 'auto';
         }
 
-        // Close modal on outside click or ESC key
         document.getElementById('projectModal').addEventListener('click', function(e) {
             if (e.target === this) closeProjectModal();
         });
@@ -1093,7 +1911,6 @@
             if (e.key === 'Escape') closeProjectModal();
         });
 
-        // 3. PROJECT CATEGORY FILTER
         function filterProjects(category) {
             const cards = document.querySelectorAll('.project-card');
             const buttons = document.querySelectorAll('.filter-btn');
@@ -1108,15 +1925,13 @@
 
             cards.forEach(card => {
                 const cardCat = card.getAttribute('data-category');
-                if (category === 'all' || cardCat === category) {
-                    card.style.display = 'flex';
-                } else {
-                    card.style.display = 'none';
-                }
+                card.style.display = (category === 'all' || cardCat === category) ? 'flex' : 'none';
             });
         }
 
-        // 4. INTERACTIVE UART & PLC 8-LED SIMULATOR
+        // =========================================================================
+        // 6. INTERACTIVE UART & PLC 8-LED SIMULATOR
+        // =========================================================================
         let ledStates = [0, 0, 0, 1, 1, 0, 0, 0];
         let currentMode = 'center_out';
         let stepIndex = 0;
@@ -1258,7 +2073,9 @@
             renderLeds();
         }
 
-        // 5. BILINGUAL SUPPORT (VIETNAMESE / ENGLISH)
+        // =========================================================================
+        // 7. BILINGUAL SUPPORT (VIETNAMESE / ENGLISH)
+        // =========================================================================
         let currentLang = 'vi';
         const translations = {
             vi: {
@@ -1267,7 +2084,12 @@
                 nav_projects: "Dự án",
                 nav_exp: "Kinh nghiệm & Học vấn",
                 nav_demo: "HMI Demo",
+                nav_docs: "Tài liệu",
+                nav_training: "Đào tạo",
                 nav_contact: "Liên hệ",
+                avatar_upload: "Tải ảnh lên",
+                avatar_change: "Đổi ảnh",
+                avatar_remove: "Xóa ảnh",
                 hero_badge: "LG DISPLAY VIETNAM HẢI PHÒNG • SYSTEM ONLINE",
                 hero_greeting: "Xin chào, tôi là",
                 hero_role: "Kỹ sư Tự động hóa Công nghiệp & Lập trình PLC | Sinh viên ngành Kỹ thuật Điện - Điện tử",
@@ -1294,6 +2116,7 @@
                 proj_tag: "HỒ SƠ DỰ ÁN KỸ THUẬT",
                 proj_title: "Dự án Tiêu biểu & Thực tiễn",
                 filter_all: "Tất cả (4)",
+                filter_all_simple: "Tất cả",
                 filter_auto: "Tự động hóa",
                 filter_emb: "Nhúng & Phần mềm",
                 filter_cnc: "Cơ khí CNC",
@@ -1309,7 +2132,28 @@
                 form_email: "Email liên hệ *",
                 form_subject: "Chủ đề trao đổi",
                 form_msg: "Nội dung chi tiết *",
-                form_submit: "Gửi Tin Nhắn Trực Tiếp"
+                form_submit: "Gửi Tin Nhắn Trực Tiếp",
+                btn_back_home: "Quay lại Trang chủ",
+                docs_tag: "KHO LƯU TRỮ KỸ THUẬT",
+                docs_title: "Tài liệu Kỹ thuật & Bản vẽ",
+                docs_desc: "Lưu trữ, phân loại và tải lên nhanh các tài liệu PLC, Servo, sơ đồ mạch điện tử, tài liệu SOP hoặc liên kết Google Drive / GitHub.",
+                docs_upload_title: "Tải lên Tài liệu Mới",
+                doc_form_title: "Tiêu đề tài liệu *",
+                doc_form_cat: "Danh mục *",
+                doc_form_link: "Link Google Drive / GitHub (Tùy chọn)",
+                doc_form_desc: "Mô tả ngắn",
+                doc_form_file: "Hoặc chọn File từ máy tính",
+                btn_upload_save: "Lưu tài liệu",
+                train_tag: "HỆ THỐNG ĐÀO TẠO NỘI BỘ",
+                train_title: "Giáo trình & Lộ trình Đào tạo Kỹ thuật",
+                train_desc: "Quản lý bài giảng nâng bậc kỹ thuật viên (Level 0 → Level 1), hướng dẫn chẩn đoán mạng PLC/Servo và quy trình an toàn vận hành máy (SOP).",
+                train_stat_1: "LỘ TRÌNH CHUẨN",
+                train_stat_2: "TỔNG SỐ HỌC PHẦN",
+                train_stat_3: "TIÊU CHUẨN AN TOÀN",
+                train_upload_title: "Thêm Giáo trình / Bài giảng Mới",
+                train_form_title: "Tên bài giảng / Học phần *",
+                train_form_level: "Cấp độ đào tạo *",
+                btn_upload_train: "Lưu giáo trình"
             },
             en: {
                 nav_home: "Overview",
@@ -1317,7 +2161,12 @@
                 nav_projects: "Projects",
                 nav_exp: "Experience & Edu",
                 nav_demo: "HMI Demo",
+                nav_docs: "Documents",
+                nav_training: "Training",
                 nav_contact: "Contact",
+                avatar_upload: "Upload Photo",
+                avatar_change: "Change",
+                avatar_remove: "Remove",
                 hero_badge: "LG DISPLAY VIETNAM HAI PHONG • SYSTEM ONLINE",
                 hero_greeting: "Hello, I am",
                 hero_role: "Industrial Automation & PLC Engineer | Electrical & Electronics Engineering Student",
@@ -1344,6 +2193,7 @@
                 proj_tag: "ENGINEERING PORTFOLIO",
                 proj_title: "Featured & Practical Projects",
                 filter_all: "All (4)",
+                filter_all_simple: "All",
                 filter_auto: "Automation",
                 filter_emb: "Embedded & Software",
                 filter_cnc: "CNC Mechanics",
@@ -1359,7 +2209,28 @@
                 form_email: "Email Address *",
                 form_subject: "Subject",
                 form_msg: "Message Details *",
-                form_submit: "Send Direct Message"
+                form_submit: "Send Direct Message",
+                btn_back_home: "Back to Home",
+                docs_tag: "TECHNICAL REPOSITORY",
+                docs_title: "Technical Documents & Schematics",
+                docs_desc: "Store, categorize, and quickly upload PLC, Servo, electronics schematics, SOP documents, or Google Drive / GitHub links.",
+                docs_upload_title: "Upload New Document",
+                doc_form_title: "Document Title *",
+                doc_form_cat: "Category *",
+                doc_form_link: "Google Drive / GitHub Link (Optional)",
+                doc_form_desc: "Short Description",
+                doc_form_file: "Or select File from computer",
+                btn_upload_save: "Save Document",
+                train_tag: "INTERNAL TRAINING SYSTEM",
+                train_title: "Technical Training & Curriculum Roadmap",
+                train_desc: "Manage technician skill-up modules (Level 0 → Level 1), PLC/Servo network diagnostics guides, and machine safety SOPs.",
+                train_stat_1: "STANDARD ROADMAP",
+                train_stat_2: "TOTAL MODULES",
+                train_stat_3: "SAFETY STANDARD",
+                train_upload_title: "Add New Training Module / Slide",
+                train_form_title: "Module / Lesson Title *",
+                train_form_level: "Training Level *",
+                btn_upload_train: "Save Module"
             }
         };
 
@@ -1374,10 +2245,15 @@
                 }
             });
 
+            if (activePage === 'documents') renderDocuments();
+            if (activePage === 'training') renderTrainings();
+
             showToast(currentLang === 'vi' ? 'Đã chuyển sang Tiếng Việt' : 'Switched to English', 'success');
         }
 
-        // 6. UTILITY FUNCTIONS (MOBILE MENU, TOAST, CLIPBOARD, CV EXPORT)
+        // =========================================================================
+        // 8. UTILITY FUNCTIONS (MOBILE MENU, TOAST, CLIPBOARD, CV EXPORT)
+        // =========================================================================
         function toggleMobileMenu() {
             const menu = document.getElementById('mobileMenu');
             menu.classList.toggle('hidden');
@@ -1459,10 +2335,13 @@ Công tác    : LG Display Vietnam Hải Phòng (KCN Tràng Duệ, Hải Phòng)
             document.getElementById('contactForm').reset();
         }
 
-        // Initialize LED Simulator on Load
+        // Initialize on Load
         window.onload = function() {
+            loadSavedAvatar();
             renderLeds();
             startLedTimer();
+            renderDocuments();
+            renderTrainings();
         };
     </script>
 </body>
